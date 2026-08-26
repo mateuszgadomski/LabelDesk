@@ -1,0 +1,22 @@
+{
+  "Manage.Add": "Dodaj",
+  "Manage.Clone": "Sklonuj",
+  "Manage.Search": "Szukaj po Id, kodzie, nazwie...",
+  "Manage.Product": "Etykieta",
+  "Manage.Cancel": "Anuluj",
+  "Manage.Title": "Etykiety",
+  "Manage.FilterType": "Szablony",
+  "Manage.Save": "Zapisz",
+  "Manage.ColId": "Id",
+  "Manage.ColType": "Szablon",
+  "Manage.ColBarcode": "Kod kreskowy",
+  "Manage.SearchButton": "Szukaj",
+  "Manage.ColName": "Nazwa",
+  "Manage.AllTypes": "Wszystkie szablony",
+  "Manage.Delete": "Usuń",
+  "Manage.Edit": "Edytuj",
+  "Manage.Print": "Drukuj",
+  "Manage.ExportPdf": "Pobierz PDF",
+  "Manage.ColActions": "Akcje",
+  "Manage.PrintSuccess": "Wydrukowano etykietę: {0}"
+}

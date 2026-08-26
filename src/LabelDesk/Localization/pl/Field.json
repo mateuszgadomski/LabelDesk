@@ -1,0 +1,28 @@
+{
+  "Field.name": "Nazwa",
+  "Field.batchNumber": "Numer partii",
+  "Field.composition": "Skład",
+  "Field.producer": "Producent",
+  "Field.barcode": "Kod kreskowy",
+  "Field.expiryDate": "Data ważności",
+  "Field.weight": "Gramatura",
+  "Field.Role.Product": "Etykieta",
+  "Field.Role.PrintVariable": "Zmienna",
+  "Field.Role.TypeConstant": "Stała",
+  "Field.Role.Dynamic": "Dynamiczna",
+  "Field.Dynamic.SummaryRandom": "Losowy tekst ({0})",
+  "Field.Dynamic.SummaryCurrentDate": "Data ({0})",
+  "Field.Dynamic.SummaryOffset": "Data +{0} {1} ({2})",
+  "Field.Dynamic.SummaryRandomDate": "Losowa data (+{0}..+{1} msc)",
+  "Field.Dynamic.SummaryPattern": "Własny wzorzec",
+  "Field.Dynamic.SummaryDefault": "Reguła dynamiczna",
+  "Field.Dynamic.Configure": "Ustaw",
+  "Field.Dynamic.ConfigureTooltip": "Kliknij, aby skonfigurować regułę...",
+  "Field.Dynamic.UnitDays": "dni",
+  "Field.Dynamic.UnitMonths": "msc",
+  "Field.Dynamic.UnitYears": "lat",
+  "Field.EditFormatting": "✎ Formatuj",
+  "Field.OpenRichEditorHint": "Kliknij, aby otworzyć edytor formatowania tekstu...",
+  "Field.EmptyPlaceholder": "(Brak zawartości - kliknij, aby sformatować)"
+}
+

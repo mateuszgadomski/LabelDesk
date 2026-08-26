@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LabelDesk/LabelDesk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LabelDesk.Tests/LabelDesk.Tests.csproj" />
+  </Folder>
+</Solution>

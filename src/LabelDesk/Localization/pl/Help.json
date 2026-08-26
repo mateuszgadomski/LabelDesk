@@ -1,0 +1,20 @@
+{
+  "Help.Title": "Pomoc i Przewodniki",
+  "Help.Guide": "Przewodnik",
+  "Help.WhatsNew": "Co nowego",
+  "Help.Changelog": "Devlog",
+  "Help.Security": "Bezpieczeństwo",
+  "Help.License": "Licencja",
+  "Help.SearchPlaceholder": "Szukaj w przewodniku...",
+  "Help.SearchResults": "Wyniki: {0}",
+  "Help.NoTopicsFound": "Nie znaleziono tematów pasujących do wyszukiwania.",
+  "Help.StepsTitle": "Kroki operacyjne krok po kroku:",
+  "Help.ShortcutsTitle": "Kluczowe skróty klawiszowe:",
+  "Help.TipsTitle": "Praktyczne wskazówki i dobre praktyki:",
+  "Help.FeaturesTitle": "Najważniejsze nowości dla użytkownika:",
+  "Help.HowToUseTitle": "Jak używać w praktyce:",
+  "Help.OperatorTipsTitle": "Wskazówki dla operatora:",
+  "Help.NotFound": "Nie znaleziono dokumentu.",
+  "Help.LoadFailed": "Nie udało się wczytać dokumentu.",
+  "Help.Unavailable": "Ten dokument jest niedostępny."
+}

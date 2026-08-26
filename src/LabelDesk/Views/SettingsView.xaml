@@ -1,0 +1,214 @@
+<UserControl x:Class="LabelDesk.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:LabelDesk.Converters">
+  <UserControl.Resources>
+    <conv:BoolToVisibilityConverter x:Key="BoolVis" />
+  </UserControl.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" MinWidth="360" />
+      <ColumnDefinition Width="280" />
+    </Grid.ColumnDefinitions>
+
+    <DockPanel Margin="{StaticResource ColumnGap}">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="{StaticResource StackSectionGap}">
+        <RadioButton Content="{Binding TabPrinterLabel}" GroupName="SettingsTab" Style="{StaticResource TabButtonStyle}"
+                     IsChecked="{Binding IsPrinterTab, Mode=OneWay}" Command="{Binding SelectTabCommand}" CommandParameter="Printer" Margin="{StaticResource InlineActionGap}" />
+        <RadioButton Content="{Binding TabAppearanceLabel}" GroupName="SettingsTab" Style="{StaticResource TabButtonStyle}"
+                     IsChecked="{Binding IsAppearanceTab, Mode=OneWay}" Command="{Binding SelectTabCommand}" CommandParameter="Appearance" Margin="{StaticResource InlineActionGap}" />
+        <RadioButton Content="{Binding TabInputLabel}" GroupName="SettingsTab" Style="{StaticResource TabButtonStyle}"
+                     IsChecked="{Binding IsInputTab, Mode=OneWay}" Command="{Binding SelectTabCommand}" CommandParameter="Input" Margin="{StaticResource InlineActionGap}" />
+        <RadioButton Content="{Binding TabDataLabel}" GroupName="SettingsTab" Style="{StaticResource TabButtonStyle}"
+                     IsChecked="{Binding IsDataTab, Mode=OneWay}" Command="{Binding SelectTabCommand}" CommandParameter="Data" />
+      </StackPanel>
+
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Width="560" HorizontalAlignment="Left">
+          <StackPanel Visibility="{Binding IsPrinterTab, Converter={StaticResource BoolVis}}">
+            <TextBlock Text="{Binding PrinterLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <ComboBox ItemsSource="{Binding Printers}" SelectedItem="{Binding PrinterName}" Margin="0,0,0,12" />
+
+            <!-- Printer Technical Info Card -->
+            <Border Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="14,12"
+                    Margin="0,0,0,16"
+                    Visibility="{Binding HasSelectedPrinter, Converter={StaticResource BoolVis}}">
+              <StackPanel>
+                <TextBlock Text="{Binding PrinterTechInfoTitle}"
+                           FontWeight="SemiBold"
+                           FontSize="12"
+                           Foreground="{DynamicResource PrimaryText}"
+                           Margin="0,0,0,10" />
+
+                <!-- Grid with technical specs (3 uniform property columns) -->
+                <Grid Margin="0,0,0,8">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+
+                  <!-- 1. Print Engine -->
+                  <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="{Binding TechEngineLabel}" FontSize="10" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,3" />
+                    <TextBlock Text="{Binding TechEngineValue}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" TextWrapping="Wrap" />
+                  </StackPanel>
+
+                  <!-- 2. Device Status -->
+                  <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                    <TextBlock Text="{Binding TechStatusLabel}" FontSize="10" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,3" />
+                    <TextBlock Text="{Binding TechStatusValue}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" TextWrapping="Wrap" />
+                  </StackPanel>
+
+                  <!-- 3. Active Format -->
+                  <StackPanel Grid.Column="2">
+                    <TextBlock Text="{Binding TechActiveSizeLabel}" FontSize="10" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,3" />
+                    <TextBlock Text="{Binding TechActiveSizeValue}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Grid>
+
+                <!-- Engine description -->
+                <TextBlock Text="{Binding DetectedEngineDescription}"
+                           FontSize="11"
+                           Foreground="{DynamicResource SecondaryText}"
+                           TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding LabelSizePresetLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <ComboBox ItemsSource="{Binding SizeOptions}" SelectedItem="{Binding SelectedSizeOption}" DisplayMemberPath="DisplayName" Margin="0,0,0,6" />
+            <TextBlock Text="{Binding CustomSizeHint}" Foreground="{DynamicResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+            <TextBlock Text="{Binding LabelSizeLabel}" Margin="0,0,0,4" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <TextBox Width="80" Text="{Binding WidthMm, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsCustomSize}" Margin="0,0,8,0" />
+              <TextBlock Text="×" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Width="80" Text="{Binding HeightMm, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsCustomSize}" Margin="0,0,16,0" />
+              <TextBlock Text="{Binding DpiLabel}" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Width="80" Text="{Binding Dpi}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,16">
+              <Button Content="{Binding AddCustomSizeLabel}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding AddCustomSizeCommand}" Margin="0,0,8,0"
+                      Visibility="{Binding IsCustomSize, Converter={StaticResource BoolVis}}" />
+              <Button Content="{Binding RemoveCustomSizeLabel}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RemoveCustomSizeCommand}"
+                      Visibility="{Binding CanRemoveCustomSize, Converter={StaticResource BoolVis}}" />
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Visibility="{Binding IsAppearanceTab, Converter={StaticResource BoolVis}}">
+            <TextBlock Text="{Binding ThemeLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <ComboBox ItemsSource="{Binding ThemeModes}" SelectedItem="{Binding ThemeMode}" Margin="0,0,0,16" />
+
+            <TextBlock Text="{Binding AutoThemeHoursLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+              <TextBox Width="60" Text="{Binding AutoThemeLightStartHour}" Margin="0,0,8,0" />
+              <TextBlock Text="{Binding AutoThemeToLabel}" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Width="60" Text="{Binding AutoThemeLightEndHour}" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding LanguageLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" Margin="0,0,0,16" />
+          </StackPanel>
+
+          <StackPanel Visibility="{Binding IsInputTab, Converter={StaticResource BoolVis}}">
+            <TextBlock Text="{Binding BarcodeInputModeLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <ComboBox ItemsSource="{Binding InputModeOptions}" SelectedItem="{Binding SelectedInputMode}" DisplayMemberPath="DisplayName" Margin="0,0,0,16" />
+
+            <TextBlock Text="{Binding CopiesLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <TextBox Width="80" Text="{Binding DefaultCopies}" HorizontalAlignment="Left" Margin="0,0,0,16" />
+          </StackPanel>
+
+          <StackPanel Visibility="{Binding IsDataTab, Converter={StaticResource BoolVis}}">
+            <TextBlock Text="{Binding RetentionLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <TextBox Width="80" Text="{Binding HistoryRetentionDays}" HorizontalAlignment="Left" Margin="0,0,0,16" />
+
+            <TextBlock Text="{Binding StorageLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <ComboBox SelectedItem="{Binding StorageMode}" Margin="0,0,0,4">
+              <ComboBoxItem Content="{Binding DataContext.StorageLocalLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" IsSelected="True" Tag="LocalFiles" />
+              <ComboBoxItem Content="{Binding DataContext.StorageDatabaseSoonLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" IsEnabled="False" />
+            </ComboBox>
+            <TextBlock Text="{Binding StorageDatabaseHint}" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,16" TextWrapping="Wrap" />
+
+            <TextBlock Text="{Binding DataFolderLabel}" Style="{StaticResource SectionTitleStyle}" />
+            <TextBox Text="{Binding DataFolder}" IsReadOnly="True" Margin="0,0,0,16" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+
+    <Border Grid.Column="1"
+            Style="{StaticResource TipsCardStyle}"
+            VerticalAlignment="Stretch">
+      <StackPanel VerticalAlignment="Stretch"
+                  HorizontalAlignment="Center"
+                  MaxWidth="240">
+        <TextBlock Text="{Binding AboutLabel}"
+                   Style="{StaticResource SectionTitleStyle}"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <TextBlock Text="{Binding VersionText}"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,12"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+
+        <TextBlock Text="{Binding AuthorLabel}"
+                   Foreground="{DynamicResource SecondaryText}"
+                   Margin="0,0,0,4"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <TextBlock Text="{Binding AuthorName}"
+                   Margin="0,0,0,12"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+
+        <TextBlock Text="{Binding ContactLabel}"
+                   Foreground="{DynamicResource SecondaryText}"
+                   Margin="0,0,0,4"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <Button Content="{Binding ContactEmail}"
+                Style="{StaticResource LinkButtonStyle}"
+                Command="{Binding OpenContactEmailCommand}"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,12" />
+
+        <TextBlock Text="{Binding GitHubLabel}"
+                   Foreground="{DynamicResource SecondaryText}"
+                   Margin="0,0,0,4"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <Button Content="{Binding GitHubUrl}"
+                Style="{StaticResource LinkButtonStyle}"
+                Command="{Binding OpenGitHubCommand}"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,16" />
+
+        <TextBlock Text="{Binding LicenseLabel}"
+                   Foreground="{DynamicResource SecondaryText}"
+                   Margin="0,0,0,4"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <TextBlock Text="{Binding LicenseName}"
+                   Margin="0,0,0,12"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+
+        <TextBlock Text="{Binding AboutHint}"
+                   Foreground="{DynamicResource SecondaryText}"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center" />
+        <Button Content="{Binding WhatsNewLabel}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding OpenWhatsNewCommand}" Margin="0,0,0,8" HorizontalAlignment="Stretch" />
+        <Button Content="{Binding OpenLicenseLabel}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding OpenLicenseCommand}" Margin="0,0,0,8" HorizontalAlignment="Stretch" />
+        <Button Content="{Binding OpenSecurityLabel}" Style="{StaticResource GhostButtonStyle}" Command="{Binding OpenSecurityCommand}" HorizontalAlignment="Stretch" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

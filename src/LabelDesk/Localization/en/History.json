@@ -1,0 +1,11 @@
+{
+    "History.ColQty":  "Qty",
+    "History.Cleared":  "Cleared history ({0} file(s)).",
+    "History.ColProduct":  "Product",
+    "History.Empty":  "No print history yet.",
+    "History.ColError":  "Error",
+    "History.Title":  "History",
+    "History.ColStatus":  "Status",
+    "History.Cleanup":  "Clear history",
+    "History.ColWhen":  "When"
+}

@@ -1,0 +1,336 @@
+{
+  "topics": [
+    {
+      "id": "print_basic",
+      "index": "1",
+      "category": "Drukowanie",
+      "title": "Szybki druk i skanowanie kod\u00F3w",
+      "shortTag": "Skaner, Klawisze Enter/E/B",
+      "summary": "G\u0142\u00F3wny ekran aplikacji s\u0142u\u017Cy do b\u0142yskawicznego drukowania etykiet po zeskanowaniu fizycznym skanerem lub wpisaniu kodu EAN.",
+      "steps": [
+        {
+          "title": "Zeskanuj kod kreskowy",
+          "description": "U\u017Cyj czytnika kod\u00F3w kreskowych lub wpisz numer EAN w pole wyszukiwania na ekranie g\u0142\u00F3wnym."
+        },
+        {
+          "title": "Sprawd\u017A podgl\u0105d etykiety",
+          "description": "Aplikacja automatycznie wyszuka produkt w bazie, wczyta przypisany szablon i wy\u015Bwietli dane produktu."
+        },
+        {
+          "title": "Zatwierd\u017A wydruk",
+          "description": "Naci\u015Bnij klawisz Enter na klawiaturze lub kliknij przycisk Drukuj. Etykieta trafi bezpo\u015Brednio na drukark\u0119 termiczn\u0105."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Enter",
+          "description": "Zatwierdzenie i natychmiastowy wydruk etykiety."
+        },
+        {
+          "keyCombo": "E",
+          "description": "Otwarcie okna szybkiej edycji zmiennych dla tego wydruku."
+        },
+        {
+          "keyCombo": "B",
+          "description": "Prze\u0142\u0105czenie aplikacji w przezroczysty tryb HUD w tle."
+        },
+        {
+          "keyCombo": "Esc",
+          "description": "Wyczyszczenie pola skanera lub zamkni\u0119cie okna dialogowego."
+        }
+      ],
+      "tips": [
+        "Pole skanera automatycznie odzyskuje aktywno\u015B\u0107, wi\u0119c mo\u017Cesz skanowa\u0107 seriami bez klikania myszk\u0105.",
+        "W Ustawieniach mo\u017Cesz dostosowa\u0107 tryb wej\u015Bcia (Skaner vs Klawiatura) w zale\u017Cno\u015Bci od posiadanego sprz\u0119tu."
+      ]
+    },
+    {
+      "id": "background_hud",
+      "index": "2",
+      "category": "Wydajno\u015B\u0107",
+      "title": "Tryb w tle i p\u0142ywaj\u0105cy widget HUD",
+      "shortTag": "Skanowanie w tle, LALT",
+      "summary": "Tryb w tle umo\u017Cliwia skanowanie kod\u00F3w kreskowych i automatyczny druk etykiet podczas pracy w innych programach lub ogl\u0105dania wideo, bez zas\u0142aniania ekranu.",
+      "steps": [
+        {
+          "title": "Aktywuj tryb w tle",
+          "description": "Naci\u015Bnij klawisz B na ekranie g\u0142\u00F3wnym lub kliknij ikon\u0119 trybu w tle obok pola skanowania."
+        },
+        {
+          "title": "Pracuj w innych aplikacjach",
+          "description": "Aplikacja zmniejszy si\u0119 do przezroczystego paska w lewym g\u00F3rnym rogu ekranu, a globalny hook przejmie dane ze skanera."
+        },
+        {
+          "title": "Skanuj bez prze\u0142\u0105czania okien",
+          "description": "Ka\u017Cdy zeskanowany kod natychmiast drukuje etykiet\u0119 i wy\u015Bwietla zielony wska\u017Anik potwierdzenia."
+        },
+        {
+          "title": "U\u017Cywaj skr\u00F3t\u00F3w z klawiszem LALT",
+          "description": "Aby w trybie w tle szybko edytowa\u0107 zmienne lub wr\u00F3ci\u0107 do pe\u0142nego okna, przytrzymaj lewy ALT (LALT) i naci\u015Bnij E lub B."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "LALT \u002B E",
+          "description": "Odblokowanie i przej\u015Bcie do szybkiej edycji zmiennych przed drukiem."
+        },
+        {
+          "keyCombo": "LALT \u002B B",
+          "description": "Powr\u00F3t do pe\u0142nego okna aplikacji z przywr\u00F3ceniem fokusu."
+        },
+        {
+          "keyCombo": "1-9",
+          "description": "Zmiana liczby sztuk kopii wydruku."
+        }
+      ],
+      "tips": [
+        "Przezroczyste t\u0142o widgetu nie zas\u0142ania ogl\u0105danego filmu ani przegl\u0105darki.",
+        "Dzi\u0119ki globalnemu przechwytywaniu skanera cyfry kodu kreskowego nie s\u0105 wpisywane w aktywne okno przegl\u0105darki."
+      ]
+    },
+    {
+      "id": "products_manage",
+      "index": "3",
+      "category": "Baza danych",
+      "title": "Zarz\u0105dzanie baz\u0105 etykiet i produktami",
+      "shortTag": "Wyszukiwanie, Edycja, Klonowanie",
+      "summary": "Panel Etykiety pozwala przegl\u0105da\u0107, dodawa\u0107, edytowa\u0107, klonowa\u0107 i usuwa\u0107 produkty oraz generowa\u0107 dla nich pliki PDF.",
+      "steps": [
+        {
+          "title": "Wyszukaj produkt",
+          "description": "Wpisz fragment nazwy, kodu kreskowego lub identyfikatora w pole wyszukiwania z lup\u0105."
+        },
+        {
+          "title": "Dodaj now\u0105 etykiet\u0119",
+          "description": "Kliknij przycisk Dodaj etykiet\u0119, podaj kod EAN, nazw\u0119, wybierz szablon i uzupe\u0142nij pola."
+        },
+        {
+          "title": "Szybkie akcje na etykiecie",
+          "description": "Zaznacz pozycj\u0119 na li\u015Bcie, aby u\u017Cy\u0107 przycisk\u00F3w: Drukuj, Pobierz PDF, Edytuj, Klonuj lub Usu\u0144."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "F2 / Enter",
+          "description": "Edycja zaznaczonej etykiety."
+        },
+        {
+          "keyCombo": "Ctrl \u002B P",
+          "description": "Szybki wydruk wybranej pozycji."
+        },
+        {
+          "keyCombo": "Delete",
+          "description": "Usuni\u0119cie zaznaczonej etykiety (po potwierdzeniu)."
+        }
+      ],
+      "tips": [
+        "Klonowanie etykiety pozwala szybko stworzy\u0107 podobny produkt z nowym kodem kreskowym bez ponownego wpisywania wszystkich p\u00F3l.",
+        "Przycisk Pobierz PDF generuje plik PDF w skali 1:1 w rozmiarze skonfigurowanym w Ustawieniach."
+      ]
+    },
+    {
+      "id": "templates_hub",
+      "index": "4",
+      "category": "Szablony",
+      "title": "Kreator i edycja szablon\u00F3w etykiet",
+      "shortTag": "Kreator 3 krok\u00F3w, Pola, Wzorzec",
+      "summary": "Szablony definiuj\u0105 struktur\u0119 p\u00F3l i ich uk\u0142ad graficzny na etykiecie dla danej grupy produkt\u00F3w (np. herbaty, kawy, akcesoria).",
+      "steps": [
+        {
+          "title": "Krok 1: Definicja p\u00F3l",
+          "description": "Wpisz nazw\u0119 szablonu i zdefiniuj list\u0119 p\u00F3l wraz z ich rolami (Etykieta, Zmienna, Sta\u0142a, Dynamiczna)."
+        },
+        {
+          "title": "Krok 2: Wzorcowa etykieta",
+          "description": "Utw\u00F3rz pierwszy produkt dla tego szablonu, kt\u00F3ry pos\u0142u\u017Cy jako pr\u00F3bka danych do podgl\u0105du na \u017Cywo (mo\u017Cna pomin\u0105\u0107)."
+        },
+        {
+          "title": "Krok 3: Projekt uk\u0142adu",
+          "description": "Rozmie\u015B\u0107 pola w wierszach i kolumnach, dopasuj czcionki i marginesy, a nast\u0119pnie kliknij Zapisz uk\u0142ad."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Pola systemowe",
+          "description": "Pola barcode (kod) i name (nazwa) s\u0105 polami bazowymi i nie mo\u017Cna ich usun\u0105\u0107."
+        }
+      ],
+      "tips": [
+        "Przej\u015Bcie z edytora uk\u0142adu do edycji p\u00F3l automatycznie zapisuje robocze zmiany uk\u0142adu.",
+        "Identyfikator szablonu jest generowany automatycznie jako czytelny numer."
+      ]
+    },
+    {
+      "id": "field_roles_dynamic",
+      "index": "5",
+      "category": "Konfiguracja p\u00F3l",
+      "title": "Role p\u00F3l i warto\u015Bci dynamiczne",
+      "shortTag": "Sta\u0142e, Dynamiczne, Losowanie, Daty",
+      "summary": "Ka\u017Cde pole w szablonie posiada przypisan\u0105 rol\u0119 okre\u015Blaj\u0105c\u0105 sk\u0105d pobierana jest jego warto\u015B\u0107 i jak zachowuje si\u0119 podczas druku.",
+      "steps": [
+        {
+          "title": "Rola: Etykieta (Produkt)",
+          "description": "Standardowa warto\u015B\u0107 wprowadzana i edytowana indywidualnie dla ka\u017Cdego produktu w bazie."
+        },
+        {
+          "title": "Rola: Zmienna (PrintVariable)",
+          "description": "Warto\u015B\u0107, o kt\u00F3r\u0105 aplikacja pyta w oknie szybkiej edycji przed pojedynczym wydrukiem (np. waga, data partii)."
+        },
+        {
+          "title": "Rola: Sta\u0142a (TypeConstant)",
+          "description": "Jednakowa warto\u015B\u0107 dla wszystkich etykiet danego szablonu (np. dane producenta, sta\u0142y opis)."
+        },
+        {
+          "title": "Rola: Dynamiczna (Dynamic)",
+          "description": "Warto\u015B\u0107 generowana automatycznie w momencie druku wed\u0142ug zdefiniowanej regu\u0142y (losowy tekst, bie\u017C\u0105ca data, przesuni\u0119cie daty, wzorzec token\u00F3w)."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Regu\u0142a...",
+          "description": "Kliknij przycisk Regu\u0142a w wierszu pola dynamicznego, aby skonfigurowa\u0107 spos\u00F3b generowania warto\u015Bci z podgl\u0105dem na \u017Cywo."
+        }
+      ],
+      "tips": [
+        "Pola dynamiczne i sta\u0142e nie s\u0105 wy\u015Bwietlane w oknie szybkiej edycji przed drukiem, dzi\u0119ki czemu operator nie traci czasu na ich sprawdzanie.",
+        "Wyliczone warto\u015Bci dynamiczne s\u0105 trwale zapisywane w historii wydruk\u00F3w do cel\u00F3w audytowych."
+      ]
+    },
+    {
+      "id": "layout_editor",
+      "index": "6",
+      "category": "Projektant",
+      "title": "Projektant uk\u0142adu etykiety",
+      "shortTag": "Wiersze, Kolumny, Marginesy, Czcionki",
+      "summary": "Wizualny edytor pozwala zaprojektowa\u0107 rozmieszczenie tekstu i kod\u00F3w kreskowych z zachowaniem dok\u0142adnych proporcji 1:1.",
+      "steps": [
+        {
+          "title": "Struktura wierszy i kolumn",
+          "description": "Podziel etykiet\u0119 na wiersze (1-4 kolumny na wiersz). Ka\u017Cdy wiersz mo\u017Ce mie\u0107 w\u0142asn\u0105 wysoko\u015B\u0107 lub automatyczn\u0105 wysoko\u015B\u0107 (Auto)."
+        },
+        {
+          "title": "Rozmieszczenie i marginesy",
+          "description": "Ustaw marginesy uk\u0142adu, wierszy oraz poszczeg\u00F3lnych element\u00F3w w uk\u0142adzie 2x2 (G\u00F3ra/D\u00F3\u0142/Lewo/Prawo)."
+        },
+        {
+          "title": "Formatowanie tekstu i przedrostk\u00F3w",
+          "description": "Wybierz kr\u00F3j czcionki, rozmiar w punktach (pt), styl (pogrubienie, kursywa, podkre\u015Blenie) oraz opcje przedrostka."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Pobierz PDF",
+          "description": "Eksportuje bie\u017C\u0105cy projekt do pliku PDF w dok\u0142adnej skali i rozdzielczo\u015Bci DPI drukarki."
+        },
+        {
+          "keyCombo": "Zapisz uk\u0142ad",
+          "description": "Zapisuje zmiany w szablonie dla wszystkich powi\u0105zanych etykiet."
+        }
+      ],
+      "tips": [
+        "Formatowanie Markdown (**pogrubienie**, *kursywa*, __podkre\u015Blenie__) wpisane w tre\u015Bci p\u00F3l jest automatycznie renderowane w stylach graficznych.",
+        "Pod podgl\u0105dem mo\u017Cesz prze\u0142\u0105cza\u0107 wzorcowy produkt, aby zobaczy\u0107 jak uk\u0142ad zachowuje si\u0119 przy r\u00F3\u017Cnych d\u0142ugo\u015Bciach tekstu."
+      ]
+    },
+    {
+      "id": "import_module",
+      "index": "7",
+      "category": "Import",
+      "title": "Masowy import z plik\u00F3w Excel i CSV",
+      "shortTag": "Ekstrakcja tekstu, Inteligentne regu\u0142y",
+      "summary": "Modu\u0142 Import umo\u017Cliwia masowe wczytywanie tysi\u0119cy produkt\u00F3w ze sklep\u00F3w internetowych i arkuszy kalkulacyjnych w kilka sekund.",
+      "steps": [
+        {
+          "title": "Krok 1: Wczytanie pliku",
+          "description": "Wybierz plik .csv, .xlsx, .xlsm lub .xls i wska\u017C docelowy szablon etykiety."
+        },
+        {
+          "title": "Krok 2: Konfiguracja regu\u0142",
+          "description": "Dopasuj kolumny pliku do p\u00F3l etykiety. U\u017Cyj inteligentnych regu\u0142 ekstrakcji do czyszczenia opis\u00F3w i wyci\u0105gania sk\u0142adnik\u00F3w."
+        },
+        {
+          "title": "Krok 3: Wykonanie importu",
+          "description": "Wybierz strategi\u0119 duplikat\u00F3w i kliknij Importuj. Post\u0119p i raport z operacji wy\u015Bwietlane s\u0105 na \u017Cywo."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Instrukcje i Przyk\u0142ady",
+          "description": "Otwiera interaktywny przewodnik z gotowymi wzorcami ekstrakcji sk\u0142adnik\u00F3w i parametr\u00F3w."
+        },
+        {
+          "keyCombo": "Podgl\u0105d p\u00F3l",
+          "description": "Pozwala podejrze\u0107 pe\u0142ny wyekstrahowany obiekt etykiety przed zapisem."
+        }
+      ],
+      "tips": [
+        "Parser obs\u0142uguje kom\u00F3rki wieloliniowe RFC-4180 i automatycznie czy\u015Bci tagi HTML (\u003Cp\u003E, \u003Cstrong\u003E, \u0026nbsp;).",
+        "Pola sta\u0142e i dynamiczne s\u0105 automatycznie zabezpieczone i zarz\u0105dzane przez szablon."
+      ]
+    },
+    {
+      "id": "history_retention",
+      "index": "8",
+      "category": "Historia",
+      "title": "Historia wydruk\u00F3w i retencja danych",
+      "shortTag": "Wznawianie, Dzienniki, Czyszczenie",
+      "summary": "Historia rejestruje ka\u017Cdy zrealizowany wydruk, stan powodzenia, wyliczone warto\u015Bci zmiennych oraz ewentualne komunikaty b\u0142\u0119d\u00F3w drukarki.",
+      "steps": [
+        {
+          "title": "Przegl\u0105daj histori\u0119",
+          "description": "Sprawd\u017A list\u0119 wydruk\u00F3w posortowan\u0105 chronologicznie w czasie lokalnym."
+        },
+        {
+          "title": "Pon\u00F3w wydruk",
+          "description": "Kliknij przycisk Pon\u00F3w przy wybranej pozycji, aby szybko wydrukowa\u0107 kopi\u0119 z zachowaniem tych samych warto\u015Bci zmiennych."
+        },
+        {
+          "title": "Zarz\u0105dzaj retencj\u0105",
+          "description": "W Ustawieniach mo\u017Cesz okre\u015Bli\u0107 czas przechowywania historii (np. 30 dni) lub wyczy\u015Bci\u0107 starsze pliki."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Wyczy\u015B\u0107 histori\u0119",
+          "description": "Trwale usuwa wszystkie wpisy historii wydruk\u00F3w."
+        }
+      ],
+      "tips": [
+        "Historia zapisywana jest w plikach JSON per dzie\u0144, co zapewnia zerowe obci\u0105\u017Cenie bazy i \u0142atw\u0105 archiwizacj\u0119.",
+        "Znaczniki czasu w plikach zachowuj\u0105 format UTC, a interfejs wy\u015Bwietla je w strefie lokalnej operatora."
+      ]
+    },
+    {
+      "id": "settings_config",
+      "index": "9",
+      "category": "Konfiguracja",
+      "title": "Ustawienia drukarki, rozmiar\u00F3w i motywu",
+      "shortTag": "Drukarka, Rozmiar mm, DPI, Motywy",
+      "summary": "W Ustawieniach skonfigurujesz fizyczn\u0105 drukark\u0119 termiczn\u0105, rozmiar etykiet w milimetrach i DPI oraz preferencje wygl\u0105du aplikacji.",
+      "steps": [
+        {
+          "title": "Wybierz drukark\u0119",
+          "description": "W zak\u0142adce Drukarka i etykieta wska\u017C zainstalowan\u0105 drukark\u0119 Windows (Zebra, TSC, Godex lub standardowa)."
+        },
+        {
+          "title": "Ustaw rozmiar etykiety",
+          "description": "Podaj szeroko\u015B\u0107 i wysoko\u015B\u0107 w milimetrach (np. 70 x 50 mm) oraz rozdzielczo\u015B\u0107 g\u0142owicy (203 / 300 / 600 DPI)."
+        },
+        {
+          "title": "Dopasuj motyw",
+          "description": "W zak\u0142adce Wygl\u0105d wybierz motyw Jasny, Ciemny lub Automatyczny oraz preferowany j\u0119zyk (Polski / English)."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Druk testowy",
+          "description": "Wysy\u0142a etykiet\u0119 diagnostyczn\u0105 na wybran\u0105 drukark\u0119 w celu weryfikacji po\u0142\u0105czenia."
+        }
+      ],
+      "tips": [
+        "Mo\u017Cesz zapisa\u0107 w\u0142asne presety rozmiar\u00F3w etykiet dla szybkiego prze\u0142\u0105czania format\u00F3w rolek.",
+        "Aplikacja automatycznie wykrywa silnik RAW ZPL dla drukarek termicznych oraz tryb dokumentowy dla drukarek biurowych."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+<UserControl x:Class="LabelDesk.Views.PrintView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:LabelDesk.Controls"
+             xmlns:conv="clr-namespace:LabelDesk.Converters"
+             Focusable="True"
+             PreviewKeyDown="OnPreviewKeyDown"
+             IsVisibleChanged="OnIsVisibleChanged">
+  <UserControl.Resources>
+    <conv:BoolToVisibilityConverter x:Key="BoolVis" />
+    <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolVis" />
+  </UserControl.Resources>
+
+  <Grid>
+    <!-- Centered Print Workspace (with auto outer scroll for small/scaled displays) -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Focusable="False">
+      <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,6,0,6">
+        <!-- Main Print Workspace Card: clean, single surface, spacious modern proportions -->
+        <Border Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="16"
+                Padding="32,22"
+                Width="700"
+                SnapsToDevicePixels="True">
+          <StackPanel>
+
+            <!-- 1. Header Area: Title, Subtitle, and Input Mode Indicator -->
+            <DockPanel Margin="0,0,0,16" LastChildFill="False">
+              <StackPanel DockPanel.Dock="Left">
+                <TextBlock Text="{Binding PageTitle}"
+                           FontSize="21"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryText}"
+                           Margin="0,0,0,4" />
+                <TextBlock Text="{Binding ScanPrompt}"
+                           FontSize="13"
+                           Foreground="{DynamicResource SecondaryText}" />
+              </StackPanel>
+
+              <!-- Mode Badge: clean pill with text -->
+              <Border DockPanel.Dock="Right"
+                      Background="{DynamicResource WindowBackground}"
+                      CornerRadius="12"
+                      Padding="10,4"
+                      VerticalAlignment="Center">
+                <TextBlock Text="{Binding BarcodeInputModeDisplay}"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource SecondaryText}"
+                           VerticalAlignment="Center" />
+              </Border>
+            </DockPanel>
+
+            <!-- 2. Hero Barcode Input Field with Integrated Edit Mode [E] Toggle -->
+            <Border Background="{DynamicResource InputBackground}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1.5"
+                    CornerRadius="10"
+                    Padding="12,5"
+                    Margin="0,0,0,14">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=ScanBox}" Value="True">
+                      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <Grid Height="42">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Barcode Icon -->
+                <TextBlock Grid.Column="0"
+                           Text="☷"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource AccentBrush}"
+                           VerticalAlignment="Center"
+                           Margin="4,0,10,0" />
+
+                <!-- ScanBox & Placeholder -->
+                <Grid Grid.Column="1" VerticalAlignment="Center">
+                  <TextBox x:Name="ScanBox"
+                           FontSize="16"
+                           FontWeight="Medium"
+                           Background="Transparent"
+                           BorderThickness="0"
+                           Foreground="{DynamicResource PrimaryText}"
+                           Text="{Binding ScanText, UpdateSourceTrigger=PropertyChanged}"
+                           VerticalAlignment="Center"
+                           Loaded="OnScanLoaded">
+                    <TextBox.InputBindings>
+                      <KeyBinding Key="Return" Command="{Binding SubmitScanCommand}" />
+                    </TextBox.InputBindings>
+                  </TextBox>
+
+                  <!-- Placeholder: visible when ScanText is empty -->
+                  <TextBlock Text="{Binding ScanPlaceholder}"
+                             FontSize="14"
+                             Foreground="{DynamicResource SecondaryText}"
+                             VerticalAlignment="Center"
+                             IsHitTestVisible="False">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding ScanText}" Value="">
+                            <Setter Property="Visibility" Value="Visible" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </Grid>
+
+                <!-- Vertical Divider -->
+                <Border Grid.Column="2"
+                        Width="1"
+                        Background="{DynamicResource BorderBrush}"
+                        Margin="8,5"
+                        VerticalAlignment="Stretch" />
+
+                <!-- Integrated Action Buttons: [E] Tryb edycji and [B] Tryb w tle -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                  <!-- Integrated Edit Mode [E] Toggle -->
+                  <Border CornerRadius="6"
+                          Cursor="Hand"
+                          Padding="8,5"
+                          Margin="0,0,4,0"
+                          VerticalAlignment="Center"
+                          ToolTip="Przełącz tryb edycji zmiennych przed drukiem (Klawisz E lub Alt+E)">
+                    <Border.InputBindings>
+                      <MouseBinding Gesture="LeftClick" Command="{Binding ToggleEditModeCommand}" />
+                    </Border.InputBindings>
+                    <Border.Style>
+                      <Style TargetType="Border">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Style.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                          </Trigger>
+                          <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Border.Style>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                      <!-- [E] Key Shortcut Badge -->
+                      <Border CornerRadius="3"
+                              Padding="5,1"
+                              Margin="0,0,6,0"
+                              VerticalAlignment="Center">
+                        <Border.Style>
+                          <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Background" Value="#33FFFFFF" />
+                                <Setter Property="BorderBrush" Value="#66FFFFFF" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </Border.Style>
+                        <TextBlock Text="E"
+                                   FontWeight="Bold"
+                                   FontSize="11"
+                                   VerticalAlignment="Center">
+                          <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                              <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+                              <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                  <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                                </DataTrigger>
+                              </Style.Triggers>
+                            </Style>
+                          </TextBlock.Style>
+                        </TextBlock>
+                      </Border>
+
+                      <!-- Edit Mode Label -->
+                      <TextBlock Text="{Binding EditModeLabel}"
+                                 FontWeight="SemiBold"
+                                 FontSize="12"
+                                 VerticalAlignment="Center">
+                        <TextBlock.Style>
+                          <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                              </DataTrigger>
+                            </Style.Triggers>
+                          </Style>
+                        </TextBlock.Style>
+                      </TextBlock>
+                    </StackPanel>
+                  </Border>
+
+                  <!-- Subtle Vertical Divider between Edit Mode and Compact Mode -->
+                  <Border Width="1"
+                          Background="{DynamicResource BorderBrush}"
+                          Margin="4,6"
+                          VerticalAlignment="Stretch" />
+
+                  <!-- Integrated Compact Background HUD Mode [B] Toggle -->
+                  <Border CornerRadius="6"
+                          Cursor="Hand"
+                          Padding="8,5"
+                          VerticalAlignment="Center"
+                          ToolTip="Przełącz w miniaturowy tryb w tle (Klawisz B lub Alt+B)">
+                    <Border.InputBindings>
+                      <MouseBinding Gesture="LeftClick" Command="{Binding ToggleCompactModeCommand}" />
+                    </Border.InputBindings>
+                    <Border.Style>
+                      <Style TargetType="Border">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Style.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource SurfaceHoverBrush}" />
+                          </Trigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Border.Style>
+
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                      <!-- [B] Key Shortcut Badge -->
+                      <Border CornerRadius="3"
+                              Padding="5,1"
+                              Margin="0,0,6,0"
+                              Background="{DynamicResource CardBrush}"
+                              BorderBrush="{DynamicResource BorderBrush}"
+                              BorderThickness="1"
+                              VerticalAlignment="Center">
+                        <TextBlock Text="B"
+                                   FontWeight="Bold"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource PrimaryText}"
+                                   VerticalAlignment="Center" />
+                      </Border>
+
+                      <!-- Compact Mode Label -->
+                      <TextBlock Text="{Binding CompactModeLabel}"
+                                 FontWeight="SemiBold"
+                                 FontSize="12"
+                                 Foreground="{DynamicResource SecondaryText}"
+                                 VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <!-- 3. Quantity Stepper & Presets Bar -->
+            <DockPanel Margin="0,0,0,14" LastChildFill="False">
+              <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding QuantityLabel}"
+                           FontSize="12"
+                           FontWeight="Medium"
+                           Foreground="{DynamicResource SecondaryText}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0" />
+
+                <!-- Stepper [-] [ 1 ] [+] -->
+                <Border Background="{DynamicResource WindowBackground}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Height="30"
+                        Margin="0,0,10,0">
+                  <StackPanel Orientation="Horizontal">
+                    <Button Content="−"
+                            Command="{Binding DecrementQuantityCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Width="26"
+                            Height="28"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            FontSize="13"
+                            FontWeight="Bold" />
+                    <TextBox x:Name="QuantityBox"
+                             Width="48"
+                             Height="28"
+                             MaxLength="4"
+                             Padding="2,0"
+                             Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                             Foreground="{DynamicResource PrimaryText}"
+                             TextAlignment="Center"
+                             HorizontalContentAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             FontWeight="SemiBold"
+                             FontSize="12"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             GotFocus="OnQuantityGotFocus"
+                             LostFocus="OnQuantityLostFocus" />
+                    <Button Content="+"
+                            Command="{Binding IncrementQuantityCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Width="26"
+                            Height="28"
+                            Padding="0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            FontSize="13"
+                            FontWeight="Bold" />
+                  </StackPanel>
+                </Border>
+
+                <!-- Quick Presets -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                  <Button Content="1" Command="{Binding SetQuantityPresetCommand}" CommandParameter="1" Width="28" Height="28" Padding="0" Margin="0,0,4,0" FontSize="11" FontWeight="SemiBold">
+                    <Button.Style>
+                      <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Quantity}" Value="1">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Button.Style>
+                  </Button>
+                  <Button Content="5" Command="{Binding SetQuantityPresetCommand}" CommandParameter="5" Width="28" Height="28" Padding="0" Margin="0,0,4,0" FontSize="11" FontWeight="SemiBold">
+                    <Button.Style>
+                      <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Quantity}" Value="5">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Button.Style>
+                  </Button>
+                  <Button Content="10" Command="{Binding SetQuantityPresetCommand}" CommandParameter="10" Width="28" Height="28" Padding="0" Margin="0,0,4,0" FontSize="11" FontWeight="SemiBold">
+                    <Button.Style>
+                      <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Quantity}" Value="10">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Button.Style>
+                  </Button>
+                  <Button Content="25" Command="{Binding SetQuantityPresetCommand}" CommandParameter="25" Width="28" Height="28" Padding="0" Margin="0,0,4,0" FontSize="11" FontWeight="SemiBold">
+                    <Button.Style>
+                      <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Quantity}" Value="25">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Button.Style>
+                  </Button>
+                  <Button Content="50" Command="{Binding SetQuantityPresetCommand}" CommandParameter="50" Width="28" Height="28" Padding="0" FontSize="11" FontWeight="SemiBold">
+                    <Button.Style>
+                      <Style TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Quantity}" Value="50">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </Button.Style>
+                  </Button>
+                </StackPanel>
+              </StackPanel>
+
+              <!-- Save as Default Checkbox on Right -->
+              <CheckBox DockPanel.Dock="Right"
+                        Content="{Binding SaveQuantityAsDefaultLabel}"
+                        IsChecked="{Binding SaveQuantityAsDefault}"
+                        FontSize="11"
+                        Foreground="{DynamicResource SecondaryText}"
+                        VerticalAlignment="Center" />
+            </DockPanel>
+
+            <!-- 4. Bottom Hardware & Quick Status Strip -->
+            <Border Height="1" Background="{DynamicResource BorderBrush}" Opacity="0.3" Margin="0,0,0,12" />
+
+            <DockPanel LastChildFill="False">
+              <!-- Printer Status with Status Dot (Green when Ready, Red when not Ready) -->
+              <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                <Ellipse Width="9"
+                         Height="9"
+                         Margin="0,0,8,0"
+                         VerticalAlignment="Center">
+                  <Ellipse.Style>
+                    <Style TargetType="Ellipse">
+                      <Setter Property="Fill" Value="{DynamicResource DangerBrush}" />
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsPrinterReady}" Value="True">
+                          <Setter Property="Fill" Value="{DynamicResource SuccessBrush}" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Ellipse.Style>
+                </Ellipse>
+
+                <TextBlock Text="{Binding PrinterStatusText}"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryText}"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+
+              <!-- Quick Actions -->
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="{Binding TestPrintLabel}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding TestPrintCommand}"
+                        Padding="10,4"
+                        Margin="0,0,8,0"
+                        FontSize="11" />
+                <Button Content="{Binding OpenSettingsLabel}"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Command="{Binding OpenSettingsCommand}"
+                        Padding="8,4"
+                        FontSize="11" />
+              </StackPanel>
+            </DockPanel>
+
+            <!-- 5. Live Queue & Recent Prints Section -->
+            <Border Height="1" Background="{DynamicResource BorderBrush}" Opacity="0.3" Margin="0,12,0,8" />
+
+            <DockPanel Margin="0,0,0,8" LastChildFill="False">
+              <TextBlock DockPanel.Dock="Left"
+                         Text="{Binding RecentJobsTitle}"
+                         FontSize="12"
+                         FontWeight="SemiBold"
+                         Foreground="{DynamicResource PrimaryText}"
+                         VerticalAlignment="Center" />
+
+              <Button DockPanel.Dock="Right"
+                      Style="{StaticResource GhostButtonStyle}"
+                      Command="{Binding NavigateToHistoryCommand}"
+                      Padding="6,2"
+                      FontSize="11"
+                      Visibility="{Binding HasRecentJobs, Converter={StaticResource BoolVis}}">
+                <TextBlock Text="{Binding ViewAllHistoryLabel}" FontWeight="Medium" Foreground="{DynamicResource AccentBrush}" />
+              </Button>
+            </DockPanel>
+
+            <!-- Bounded Scrollable Container with constant fixed height to prevent layout jumps -->
+            <Border Background="{DynamicResource WindowBackground}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Height="190"
+                    Padding="6,6,4,6">
+              <Grid>
+                <!-- Empty state when no jobs in session -->
+                <TextBlock Text="{Binding NoRecentJobsText}"
+                           FontSize="12"
+                           Foreground="{DynamicResource SecondaryText}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="0,16"
+                           Visibility="{Binding HasRecentJobs, Converter={StaticResource InverseBoolVis}}" />
+
+                <!-- Items List with Dedicated ScrollViewer -->
+                <ScrollViewer x:Name="QueueScrollViewer"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False"
+                              Padding="0,0,4,0"
+                              PreviewMouseWheel="OnQueuePreviewMouseWheel"
+                              Visibility="{Binding HasRecentJobs, Converter={StaticResource BoolVis}}">
+                  <ItemsControl ItemsSource="{Binding RecentJobs}"
+                                VirtualizingPanel.IsVirtualizing="False">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Background="{DynamicResource CardBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="10,6"
+                                Margin="0,0,2,4">
+                          <Grid>
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="Auto" />
+                              <ColumnDefinition Width="*" />
+                              <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                          <!-- Status Badge -->
+                          <Border Grid.Column="0"
+                                  CornerRadius="5"
+                                  Padding="7,2"
+                                  Margin="0,0,10,0"
+                                  VerticalAlignment="Center">
+                            <Border.Style>
+                              <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource SuccessSubtleBrush}" />
+                                <Style.Triggers>
+                                  <DataTrigger Binding="{Binding IsPrinting}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+                                  </DataTrigger>
+                                  <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource DangerSubtleBrush}" />
+                                  </DataTrigger>
+                                  <DataTrigger Binding="{Binding IsQueued}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+                                  </DataTrigger>
+                                </Style.Triggers>
+                              </Style>
+                            </Border.Style>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                              <!-- Status Indicator Dot/Icon -->
+                              <TextBlock FontSize="10" FontWeight="Bold" Margin="0,0,4,0" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                  <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="✓" />
+                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                    <Style.Triggers>
+                                      <DataTrigger Binding="{Binding IsPrinting}" Value="True">
+                                        <Setter Property="Text" Value="⏳" />
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                      </DataTrigger>
+                                      <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                        <Setter Property="Text" Value="⚠" />
+                                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                      </DataTrigger>
+                                      <DataTrigger Binding="{Binding IsQueued}" Value="True">
+                                        <Setter Property="Text" Value="⏸" />
+                                        <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                                      </DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </TextBlock.Style>
+                              </TextBlock>
+
+                              <!-- Status Text -->
+                              <TextBlock FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                  <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding DataContext.StatusSuccessLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                    <Style.Triggers>
+                                      <DataTrigger Binding="{Binding IsPrinting}" Value="True">
+                                        <Setter Property="Text" Value="{Binding DataContext.StatusPrintingLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                      </DataTrigger>
+                                      <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                                        <Setter Property="Text" Value="{Binding DataContext.StatusFailedLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                      </DataTrigger>
+                                      <DataTrigger Binding="{Binding IsQueued}" Value="True">
+                                        <Setter Property="Text" Value="{Binding DataContext.StatusQueuedLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                                        <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                                      </DataTrigger>
+                                    </Style.Triggers>
+                                  </Style>
+                                </TextBlock.Style>
+                              </TextBlock>
+                            </StackPanel>
+                          </Border>
+
+                          <!-- Product Name, Barcode & Optional Error Details -->
+                          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ProductName}"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource PrimaryText}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                              <TextBlock Text="{Binding Barcode}"
+                                         FontSize="10"
+                                         Foreground="{DynamicResource SecondaryText}" />
+                              <TextBlock Text="•"
+                                         FontSize="9"
+                                         Foreground="{DynamicResource SecondaryText}"
+                                         Margin="4,0" />
+                              <TextBlock Text="{Binding QuantityDisplay}"
+                                         FontSize="10"
+                                         FontWeight="Medium"
+                                         Foreground="{DynamicResource PrimaryText}" />
+                              <TextBlock Text="•"
+                                         FontSize="9"
+                                         Foreground="{DynamicResource SecondaryText}"
+                                         Margin="4,0" />
+                              <TextBlock Text="{Binding LocalTimeFormatted}"
+                                         FontSize="10"
+                                         Foreground="{DynamicResource SecondaryText}" />
+                            </StackPanel>
+                            <!-- Error Message if failed -->
+                            <TextBlock Text="{Binding ErrorMessage}"
+                                       FontSize="10"
+                                       Foreground="{DynamicResource DangerBrush}"
+                                       Margin="0,1,0,0"
+                                       Visibility="{Binding IsFailed, Converter={StaticResource BoolVis}}"
+                                       TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+
+                          <!-- Action Buttons -->
+                          <StackPanel Grid.Column="2"
+                                      Orientation="Horizontal"
+                                      VerticalAlignment="Center"
+                                      Margin="8,0,0,0">
+                            <Button Style="{StaticResource GhostButtonStyle}"
+                                    Command="{Binding DataContext.EditAndReprintJobCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"
+                                    Padding="6,3"
+                                    Margin="0,0,4,0"
+                                    FontSize="11"
+                                    IsEnabled="{Binding CanReprint}"
+                                    ToolTip="{Binding DataContext.EditAndReprintLabel, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                              <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="✎" FontSize="10" Margin="0,0,3,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DataContext.EditAndReprintLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="10" VerticalAlignment="Center" />
+                              </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{Binding DataContext.ReprintJobCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"
+                                    Padding="8,3"
+                                    FontSize="11"
+                                    IsEnabled="{Binding CanReprint}"
+                                    ToolTip="{Binding DataContext.ReprintLabel, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                              <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⟳" FontSize="11" Margin="0,0,3,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DataContext.ReprintLabel, RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="10" FontWeight="SemiBold" VerticalAlignment="Center" />
+                              </StackPanel>
+                            </Button>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+
+        </StackPanel>
+      </Border>
+    </Grid>
+  </ScrollViewer>
+
+  <!-- Modal for Edit Before Print (Variables) -->
+    <Border Background="#66000000"
+            Visibility="{Binding IsEditDialogOpen, Converter={StaticResource BoolVis}}">
+      <Border Background="{DynamicResource SurfaceBrush}"
+              BorderBrush="{DynamicResource BorderBrush}"
+              BorderThickness="1"
+              CornerRadius="12"
+              Width="500"
+              MaxHeight="580"
+              Padding="24"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
+              SnapsToDevicePixels="True">
+        <DockPanel>
+          <!-- Title & Subtitle -->
+          <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="{Binding EditDialogTitle}"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryText}" />
+            <TextBlock Text="{Binding CurrentProductName}"
+                       FontSize="13"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AccentBrush}"
+                       Margin="0,4,0,0" />
+          </StackPanel>
+
+          <!-- Footer Buttons -->
+          <StackPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <CheckBox Content="{Binding SaveToProductLabel}"
+                      IsChecked="{Binding SaveToProduct}"
+                      Margin="0,0,0,12"
+                      Foreground="{DynamicResource SecondaryText}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Content="{Binding CancelLabel}"
+                      Style="{StaticResource SecondaryButtonStyle}"
+                      Command="{Binding CancelEditPrintCommand}"
+                      Margin="0,0,8,0"
+                      Padding="16,7" />
+              <Button Content="{Binding PrintLabel}"
+                      Command="{Binding ConfirmEditPrintCommand}"
+                      Padding="18,7" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Scrollable Fields -->
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,4,0">
+              <ItemsControl ItemsSource="{Binding EditFields}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="0,0,0,12">
+                      <TextBlock Text="{Binding DisplayName}"
+                                 FontWeight="SemiBold"
+                                 FontSize="12"
+                                 Foreground="{DynamicResource PrimaryText}"
+                                 Margin="0,0,0,4" />
+                      <controls:FormattedFieldEditor Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+                                                     FieldName="{Binding DisplayName}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <TextBlock Text="{Binding QuantityLabel}"
+                         FontWeight="SemiBold"
+                         FontSize="12"
+                         Foreground="{DynamicResource PrimaryText}"
+                         Margin="0,4,0,4" />
+              <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBox Width="80"
+                         Height="32"
+                         VerticalContentAlignment="Center"
+                         FontWeight="SemiBold"
+                         Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" />
+                <CheckBox Content="{Binding SaveQuantityAsDefaultLabel}"
+                          IsChecked="{Binding SaveQuantityAsDefault}"
+                          Margin="12,0,0,0"
+                          VerticalAlignment="Center"
+                          Foreground="{DynamicResource SecondaryText}" />
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

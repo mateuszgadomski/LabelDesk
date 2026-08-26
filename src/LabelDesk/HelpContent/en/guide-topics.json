@@ -1,0 +1,336 @@
+{
+  "topics": [
+    {
+      "id": "print_basic",
+      "index": "1",
+      "category": "Printing",
+      "title": "Quick Print \u0026 Barcode Scanning",
+      "shortTag": "Scanner, Keys Enter/E/B",
+      "summary": "The main dashboard provides rapid label printing upon scanning physical barcodes or entering product codes.",
+      "steps": [
+        {
+          "title": "Scan barcode",
+          "description": "Use a barcode scanner or type the EAN code into the search input on the main screen."
+        },
+        {
+          "title": "Verify label preview",
+          "description": "The application instantly looks up the product, loads the template, and shows label data."
+        },
+        {
+          "title": "Confirm print",
+          "description": "Press Enter on your keyboard or click Print. The label is sent directly to the printer."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Enter",
+          "description": "Confirm and instantly print the label."
+        },
+        {
+          "keyCombo": "E",
+          "description": "Open the quick variable edit dialog for this job."
+        },
+        {
+          "keyCombo": "B",
+          "description": "Switch the application into the floating transparent background HUD."
+        },
+        {
+          "keyCombo": "Esc",
+          "description": "Clear the scanner input or dismiss active dialog."
+        }
+      ],
+      "tips": [
+        "The scanner input auto-refocuses, allowing continuous batch scanning without mouse interaction.",
+        "Input mode (Scanner vs Keyboard) can be adjusted in Settings to match your hardware."
+      ]
+    },
+    {
+      "id": "background_hud",
+      "index": "2",
+      "category": "Productivity",
+      "title": "Background Mode \u0026 Floating HUD",
+      "shortTag": "Background scan, LALT",
+      "summary": "Background mode allows continuous barcode scanning and automatic printing while working in other apps or watching videos.",
+      "steps": [
+        {
+          "title": "Activate background mode",
+          "description": "Press B on the main screen or click the HUD mode button next to the search input."
+        },
+        {
+          "title": "Work in other applications",
+          "description": "The app minimizes into a transparent status bar in the top-left corner, and a global hook captures scans."
+        },
+        {
+          "title": "Scan without window switching",
+          "description": "Each scanned barcode triggers instant printing and shows a green success badge."
+        },
+        {
+          "title": "Use shortcuts with LALT",
+          "description": "Hold Left ALT (LALT) and press E to edit variables or B to restore the full window."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "LALT \u002B E",
+          "description": "Unlock and open quick variable edit before printing."
+        },
+        {
+          "keyCombo": "LALT \u002B B",
+          "description": "Restore full application window with focus."
+        },
+        {
+          "keyCombo": "1-9",
+          "description": "Change print copy quantity."
+        }
+      ],
+      "tips": [
+        "The transparent HUD widget background will not obstruct video or browser content.",
+        "Global keyboard hooking prevents barcode digits from typing into active browser windows."
+      ]
+    },
+    {
+      "id": "products_manage",
+      "index": "3",
+      "category": "Database",
+      "title": "Label Catalog \u0026 Product Management",
+      "shortTag": "Search, Edit, Clone, Delete",
+      "summary": "The Labels panel allows you to browse, create, edit, clone, delete products, and generate PDF files.",
+      "steps": [
+        {
+          "title": "Search products",
+          "description": "Type part of a name, barcode, or ID into the search input."
+        },
+        {
+          "title": "Add a new label",
+          "description": "Click Add Label, enter barcode and name, choose a template, and fill in fields."
+        },
+        {
+          "title": "Quick actions",
+          "description": "Select an item to use Print, Download PDF, Edit, Clone, or Delete."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "F2 / Enter",
+          "description": "Edit selected label."
+        },
+        {
+          "keyCombo": "Ctrl \u002B P",
+          "description": "Quick print selected item."
+        },
+        {
+          "keyCombo": "Delete",
+          "description": "Delete selected label (with confirmation)."
+        }
+      ],
+      "tips": [
+        "Cloning a label allows you to quickly create similar products with a new barcode without retyping all data.",
+        "Download PDF generates a 1:1 scale PDF file using the configured printer size and DPI."
+      ]
+    },
+    {
+      "id": "templates_hub",
+      "index": "4",
+      "category": "Templates",
+      "title": "Template Creation \u0026 Editing Wizard",
+      "shortTag": "3-Step Wizard, Fields, Layout",
+      "summary": "Templates define the field structure and visual layout for product categories (e.g. tea, coffee, merchandise).",
+      "steps": [
+        {
+          "title": "Step 1: Fields definition",
+          "description": "Set template name and define fields with their roles (Label, Variable, Constant, Dynamic)."
+        },
+        {
+          "title": "Step 2: Sample product",
+          "description": "Create the first product for this template to serve as live preview data (can be skipped)."
+        },
+        {
+          "title": "Step 3: Layout design",
+          "description": "Arrange fields into rows and columns, configure fonts and margins, and click Save layout."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "System fields",
+          "description": "Fields barcode and name are built-in system fields and cannot be deleted."
+        }
+      ],
+      "tips": [
+        "Switching from layout editor back to fields automatically saves pending layout changes.",
+        "Template IDs are automatically assigned as clean sequential numbers."
+      ]
+    },
+    {
+      "id": "field_roles_dynamic",
+      "index": "5",
+      "category": "Field Roles",
+      "title": "Field Roles \u0026 Dynamic Values",
+      "shortTag": "Constants, Dynamic, Random, Dates",
+      "summary": "Each field has a role defining where its value originates and how it behaves at print time.",
+      "steps": [
+        {
+          "title": "Role: Label (Product)",
+          "description": "Standard value stored and edited per individual product in the database."
+        },
+        {
+          "title": "Role: Variable (PrintVariable)",
+          "description": "Value requested in the quick edit dialog before printing (e.g. batch number, weight)."
+        },
+        {
+          "title": "Role: Constant (TypeConstant)",
+          "description": "Fixed value shared across all labels of this template (e.g. manufacturer details)."
+        },
+        {
+          "title": "Role: Dynamic (Dynamic)",
+          "description": "Value evaluated automatically at print time using rules (random text, current date, date offset, token pattern)."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Rule...",
+          "description": "Click Rule in the dynamic field row to configure generation parameters with live preview."
+        }
+      ],
+      "tips": [
+        "Dynamic and constant fields are excluded from pre-print dialogs to save operator time.",
+        "Evaluated dynamic values are permanently recorded in print history for auditing."
+      ]
+    },
+    {
+      "id": "layout_editor",
+      "index": "6",
+      "category": "Designer",
+      "title": "Visual Label Layout Designer",
+      "shortTag": "Rows, Columns, Margins, Fonts",
+      "summary": "Visual editor for arranging text elements and barcodes with exact 1:1 millimeter proportions.",
+      "steps": [
+        {
+          "title": "Row and column structure",
+          "description": "Divide label into rows (1-4 columns per row). Rows support fixed or automatic height (Auto)."
+        },
+        {
+          "title": "Spacing and margins",
+          "description": "Configure margins for layout, rows, and elements in a compact 2x2 grid (Top/Bottom/Left/Right)."
+        },
+        {
+          "title": "Typography and prefixes",
+          "description": "Select Windows font families, point sizes (pt), styles (bold, italic, underline), and prefix options."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Download PDF",
+          "description": "Exports the current design to a 1:1 scale PDF matching printer DPI."
+        },
+        {
+          "keyCombo": "Save layout",
+          "description": "Saves changes to the template for all associated labels."
+        }
+      ],
+      "tips": [
+        "Markdown formatting in field content (**bold**, *italic*, __underline__) is parsed into actual typography.",
+        "Switch preview products below the canvas to test how the layout handles varying text lengths."
+      ]
+    },
+    {
+      "id": "import_module",
+      "index": "7",
+      "category": "Import",
+      "title": "Batch Import from Excel \u0026 CSV",
+      "shortTag": "Text extraction, Smart rules",
+      "summary": "The Import module enables importing thousands of products from e-commerce stores and spreadsheets in seconds.",
+      "steps": [
+        {
+          "title": "Step 1: Load file",
+          "description": "Select a .csv, .xlsx, .xlsm, or .xls file and choose the destination template."
+        },
+        {
+          "title": "Step 2: Rule mapping",
+          "description": "Map spreadsheet columns to label fields using smart extraction rules for descriptions and ingredients."
+        },
+        {
+          "title": "Step 3: Run import",
+          "description": "Choose duplicate strategy and start import. Progress and detailed logs appear in real time."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Instructions \u0026 Examples",
+          "description": "Opens interactive guide with proven extraction patterns for ingredients and specs."
+        },
+        {
+          "keyCombo": "View Fields",
+          "description": "Inspects the complete extracted label object before saving."
+        }
+      ],
+      "tips": [
+        "The parser supports RFC-4180 multiline cells and strips HTML tags (\u003Cp\u003E, \u003Cstrong\u003E, \u0026nbsp;).",
+        "Constant and dynamic fields are automatically protected and managed by the template."
+      ]
+    },
+    {
+      "id": "history_retention",
+      "index": "8",
+      "category": "History",
+      "title": "Print History \u0026 Retention Cleanup",
+      "shortTag": "Reprint, Audit logs, Cleanup",
+      "summary": "History tracks every print job, success status, evaluated variable values, and printer error codes.",
+      "steps": [
+        {
+          "title": "Browse history",
+          "description": "View chronologically sorted print jobs displayed in your local time zone."
+        },
+        {
+          "title": "Reprint jobs",
+          "description": "Click Reprint on any entry to quickly produce a replacement label with the original values."
+        },
+        {
+          "title": "Manage retention",
+          "description": "Set automatic retention cleanup in Settings (e.g. 30 days) or purge old files."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Clear history",
+          "description": "Permanently deletes all print history logs."
+        }
+      ],
+      "tips": [
+        "History is stored in daily JSON files for zero database overhead and easy backup.",
+        "Timestamps remain UTC in storage while displayed in local operator time."
+      ]
+    },
+    {
+      "id": "settings_config",
+      "index": "9",
+      "category": "Settings",
+      "title": "Printer, Label Size \u0026 Theme Settings",
+      "shortTag": "Printers, mm Size, DPI, Themes",
+      "summary": "Configure your physical thermal printer, label dimensions in mm and DPI, and appearance preferences.",
+      "steps": [
+        {
+          "title": "Select printer",
+          "description": "In Printer \u0026 label, select your installed Windows printer (Zebra, TSC, Godex, or standard)."
+        },
+        {
+          "title": "Configure dimensions",
+          "description": "Enter label width and height in millimeters (e.g. 70 x 50 mm) and printhead DPI (203 / 300 / 600)."
+        },
+        {
+          "title": "Customize appearance",
+          "description": "In Appearance, choose Light, Dark, or Auto theme and interface language (Polski / English)."
+        }
+      ],
+      "shortcuts": [
+        {
+          "keyCombo": "Test print",
+          "description": "Sends a diagnostic test label to verify printer communication."
+        }
+      ],
+      "tips": [
+        "Save custom label size presets for quick roll format changes.",
+        "The app auto-detects RAW ZPL engines for thermal printers and document engines for office printers."
+      ]
+    }
+  ]
+}

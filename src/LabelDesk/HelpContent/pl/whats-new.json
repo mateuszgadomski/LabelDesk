@@ -1,0 +1,590 @@
+{
+  "releases": [
+    {
+      "version": "1.0.1",
+      "releaseDate": "2026-08-26",
+      "title": "Import podaza za jezykiem UI",
+      "tagline": "Kreator importu, mapowanie i przyklady regul dopasowuja sie do EN lub PL.",
+      "features": [
+        {
+          "title": "Import w jezyku interfejsu",
+          "benefit": "Kroki kreatora, naglowki kolumn, wskazowki regul i okno podgladu uzywaja tego samego jezyka co reszta aplikacji.",
+          "howToUse": "Ustaw jezyk w Ustawieniach, potem otworz Import - etykiety i przyklady aktualizuja sie z EN lub PL."
+        },
+        {
+          "title": "Zlokalizowane przyklady regul",
+          "benefit": "Przewodnik ekstrakcji krok po kroku pokazuje scenariusze i przykladowy tekst dopasowany do aktywnego jezyka.",
+          "howToUse": "W Imporcie otworz Instrukcja i przyklady (lub Zobacz przyklady krok po kroku) i wybierz przypadek z listy."
+        }
+      ],
+      "operatorTips": [
+        "Jesli Import nadal pokazuje zly jezyk, zmien jezyk w Ustawieniach i otworz Import ponownie.",
+        "Przyklady EN uzywaja znacznikow Ingredients:; PL zachowuje przyklady ze Skład:."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "releaseDate": "2026-08-25",
+      "title": "Pierwsze pelne wydanie publiczne",
+      "tagline": "LabelDesk 1.0 - pierwsze pelne wydanie publiczne do codziennej pracy z etykietami.",
+      "features": [
+        {
+          "title": "Gotowe do codziennej pracy",
+          "benefit": "Jedna stabilna wersja z drukiem, szablonami, Pomoca i importem dopracowanymi razem.",
+          "howToUse": "Zainstaluj lub zaktualizuj do 1.0.0, potem otworz Drukuj albo Szablony w menu bocznym."
+        },
+        {
+          "title": "Pomoc dostarczana z aplikacja",
+          "benefit": "Przewodnik i Co nowego laduja sie z plikow jezykowych i trzymaja sie wydan.",
+          "howToUse": "Otworz Pomoc - Przewodnik lub Co nowego. W razie potrzeby zmien jezyk w Ustawieniach."
+        },
+        {
+          "title": "Rozstaw w pionie zostaje",
+          "benefit": "R\u00F3wno wsz\u0119dzie i pokrewne tryby Tresci w pionie pozostaja wybrane po ponownym otwarciu szablonu.",
+          "howToUse": "W zakresie Uklad ustaw Tresc w pionie, Zapisz uklad, wyjdz i otworz szablon ponownie."
+        },
+        {
+          "title": "Szersze paski przewijania",
+          "benefit": "Suwak jest grubszy i latwiej go chwycic na dlugich stronach.",
+          "howToUse": "Przewin Pomoc, Ustawienia lub dowolna dluga liste - uzyj paska z boku."
+        }
+      ],
+      "operatorTips": [
+        "To pierwsze pelne wydanie publiczne - wol 1.0.0 zamiast podgladow 0.4.x z tego samego dnia.",
+        "Po zmianie Tresci w pionie zapamietaj Zapisz uklad."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "releaseDate": "2026-08-25",
+      "title": "Wartosci dynamiczne, Pomoc i druk 1:1",
+      "tagline": "Pola dynamiczne, przebudowana Pomoc, narzedzia ukladu oraz druk termiczny 1:1 z polskimi znakami.",
+      "features": [
+        {
+          "title": "Nowa rola pola: Warto\u015B\u0107 dynamiczna",
+          "benefit": "Etykieta mo\u017Ce teraz automatycznie wstawia\u0107 dzisiejsz\u0105 dat\u0119, wylicza\u0107 dat\u0119 wa\u017Cno\u015Bci (np. \u002B30 dni, \u002B6 miesi\u0119cy) lub losowa\u0107 jedno ze zda\u0144 (np. \u017Cyczenia, sentencje) przy ka\u017Cdym wydruku.",
+          "howToUse": "W Szablonach ustaw rol\u0119 pola na Dynamiczna i kliknij Ustaw, aby skonfigurowa\u0107 spos\u00F3b generowania z podgl\u0105dem na \u017Cywo."
+        },
+        {
+          "title": "Wizualny edytor regu\u0142 z testowym losowaniem",
+          "benefit": "Dedykowane okno pozwala w prosty spos\u00F3b wybra\u0107 tryb generowania i od razu przetestowa\u0107 losowanie przyciskiem Losuj ponownie.",
+          "howToUse": "Dost\u0119pne po klikni\u0119ciu Ustaw przy polu dynamicznym w edycji p\u00F3l szablonu."
+        },
+        {
+          "title": "Od\u015Bwie\u017Cony modu\u0142 Pomocy Master-Detail",
+          "benefit": "Przejrzysty podzia\u0142 na przewodnik operatora z wyszukiwark\u0105, zorientowane na korzy\u015Bci Co nowego oraz techniczny Devlog.",
+          "howToUse": "Otw\u00F3rz zak\u0142adk\u0119 Pomoc w menu bocznym aplikacji."
+        },
+        {
+          "title": "Kreski dekoracyjne (Rozdzielniki wierszy)",
+          "benefit": "Mo\u017Cliwo\u015B\u0107 w\u0142\u0105czenia subtelnej linii oddzielaj\u0105cej (0.5 pt) nad lub pod wierszem ze zr\u00F3wnowa\u017Conymi marginesami oraz regulacj\u0105 szeroko\u015Bci i grubo\u015Bci.",
+          "howToUse": "W edycji uk\u0142adu zaznacz wiersz i zaznacz opcj\u0119 Kreska nad wierszem lub Kreska pod wierszem."
+        },
+        {
+          "title": "Automatyczne rozstawianie wierszy w pionie (Space between / around / evenly)",
+          "benefit": "Mo\u017Cliwo\u015B\u0107 r\u00F3wnomiernego roz\u0142o\u017Cenia wierszy w pionie na ca\u0142ej wysoko\u015Bci etykiety bez konieczno\u015Bci r\u0119cznego ustawiania odst\u0119p\u00F3w.",
+          "howToUse": "W edycji uk\u0142adu (poziom Uk\u0142ad) wybierz opcj\u0119 z listy Wyr\u00F3wnanie w pionie: R\u00F3wno mi\u0119dzy, Wok\u00F3\u0142 lub R\u00F3wno wsz\u0119dzie."
+        },
+        {
+          "title": "Druk termiczny 1:1 z polskimi znakami",
+          "benefit": "Podglad, PDF i etykieta termiczna zgadzaja sie - wlacznie z polskimi znakami i odstepami.",
+          "howToUse": "Wydrukuj etykiete z polskim tekstem albo uzyj wydruku testowego w Ustawieniach."
+        },
+        {
+          "title": "Pogrubienie i kursywa z szablonu na etykiecie",
+          "benefit": "Przelaczniki B/I w edycji ukladu drukuj\u0105 sie poprawnie tez dla czcionek bez osobnego kroju Bold.",
+          "howToUse": "Wybierz pole, wlacz B lub I, zapisz uklad i drukuj."
+        },
+        {
+          "title": "Czytelniejsze cyfry kodu",
+          "benefit": "Cyfry pod paskami kodu sa wieksze i latwiejsze do odczytu.",
+          "howToUse": "Zostaw wlaczone Pokaz tekst kodu dla pola kodu kreskowego."
+        },
+        {
+          "title": "Ulamkowe odstepy wierszy i kolumn",
+          "benefit": "Odstepy przyjmuja wartosci typu 0.5 lub 1.5, nie tylko liczby calkowite.",
+          "howToUse": "W edycji ukladu wpisz np. 0.5 i zejdz z pola."
+        }
+      ],
+      "operatorTips": [
+        "Tryb \u0027R\u00F3wno mi\u0119dzy\u0027 rozk\u0142ada wiersze od samej g\u00F3ry do do\u0142u etykiety z idealnie r\u00F3wnymi przerwami.",
+        "Nowo dodawane wiersze i pola w projektancie uk\u0142adu s\u0105 od razu wycentrowane w pionie i poziomie, a przedrostek etykiety jest domy\u015Blnie wy\u0142\u0105czony.",
+        "Pola dynamiczne s\u0105 pomijane w oknie szybkiej edycji przed drukiem, wi\u0119c nie spowalniaj\u0105 pracy.",
+        "Wyliczona dynamiczna warto\u015B\u0107 jest zawsze trwale zapisywana w historii wydruk\u00F3w.",
+        "Odstepy przyjmuja zarowno 0,5 jak i 0.5."
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "releaseDate": "2026-08-11",
+      "title": "P\u0142ywaj\u0105cy tryb w tle i skanowanie HUD",
+      "tagline": "Skanuj i drukuj etykiety podczas pracy w przegl\u0105darce lub ogl\u0105dania wideo.",
+      "features": [
+        {
+          "title": "Przezroczysty widget HUD w tle",
+          "benefit": "Aplikacja zmniejsza si\u0119 do kompaktowego, przezroczystego paska w rogu ekranu, nie zas\u0142aniaj\u0105c innych okien.",
+          "howToUse": "Naci\u015Bnij klawisz B na ekranie g\u0142\u00F3wnym, aby przej\u015B\u0107 do trybu w tle."
+        },
+        {
+          "title": "Globalne przechwytywanie skanera",
+          "benefit": "Skaner kod\u00F3w kreskowych dzia\u0142a bezpo\u015Brednio w tle, nie wpisuj\u0105c cyfr kodu kreskowego do innych otwartych program\u00F3w.",
+          "howToUse": "Wystarczy zeskanowa\u0107 produkt czytnikiem w dowolnym momencie pracy na komputerze."
+        },
+        {
+          "title": "Szybkie skr\u00F3ty z klawiszem LALT",
+          "benefit": "W trybie w tle mo\u017Cesz u\u017Cy\u0107 LALT \u002B E, aby otworzy\u0107 edycj\u0119 zmiennych lub LALT \u002B B, aby wr\u00F3ci\u0107 do pe\u0142nego okna.",
+          "howToUse": "Przytrzymaj lewy ALT i naci\u015Bnij klawisz E lub B."
+        }
+      ],
+      "operatorTips": [
+        "Zielony wska\u017Anik na widgecie natychmiast potwierdza udany wydruk etykiety z nazw\u0105 i kodem EAN."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "releaseDate": "2026-07-28",
+      "title": "Masowy import z plik\u00F3w Excel i CSV",
+      "tagline": "B\u0142yskawiczne wczytywanie tysi\u0119cy produkt\u00F3w ze sklep\u00F3w internetowych.",
+      "features": [
+        {
+          "title": "Wczytywanie plik\u00F3w Excel (.xlsx, .xls) i CSV",
+          "benefit": "Mo\u017Cesz wczyta\u0107 ca\u0142\u0105 baz\u0119 produkt\u00F3w z arkusza kalkulacyjnego lub eksportu ze sklepu internetowego.",
+          "howToUse": "Przejd\u017A do zak\u0142adki Import w menu bocznym lub kliknij Importuj na pasku etykiet."
+        },
+        {
+          "title": "Inteligentne regu\u0142y ekstrakcji tekstu",
+          "benefit": "Automatyczne wyci\u0105ganie sk\u0142adnik\u00F3w, czyszczenie tag\u00F3w HTML i wycinanie fragment\u00F3w opis\u00F3w.",
+          "howToUse": "Wybierz regu\u0142\u0119 transformacji w Kroku 2 kreatora importu."
+        },
+        {
+          "title": "Interaktywny przewodnik z przyk\u0142adami",
+          "benefit": "Dedykowane okno z gotowymi przyk\u0142adami konfiguracji dla popularnych format\u00F3w plik\u00F3w.",
+          "howToUse": "Kliknij przycisk Instrukcje i Przyk\u0142ady w kreatorze importu."
+        }
+      ],
+      "operatorTips": [
+        "Przed uruchomieniem importu tabela podgl\u0105du na dole ekranu weryfikuje poprawno\u015B\u0107 danych w czasie rzeczywistym."
+      ]
+    },
+    {
+      "version": "0.2.18",
+      "releaseDate": "2026-07-14",
+      "title": "Szybkie akcje etykiet i ulepszenia szablon\u00F3w",
+      "tagline": "Szybkie przyciski eksportu i wygodniejsza edycja p\u00F3l szablonu.",
+      "features": [
+        {
+          "title": "Szybkie pobieranie PDF i druk z paska",
+          "benefit": "Pobieraj pliki PDF i drukuj etykiety bezpo\u015Brednio z g\u00F3rnego paska w module Etykiety.",
+          "howToUse": "Zaznacz produkt i kliknij Drukuj lub Pobierz PDF."
+        },
+        {
+          "title": "Przypi\u0119ty nag\u0142\u00F3wek w edycji p\u00F3l",
+          "benefit": "Nazwa szablonu i przycisk dodawania pola pozostaj\u0105 zawsze widoczne na g\u00F3rze ekranu podczas przewijania.",
+          "howToUse": "Widoczne w edytorze p\u00F3l szablonu."
+        }
+      ],
+      "operatorTips": [
+        "Wygenerowany plik PDF idealnie odzwierciedla geometri\u0119 i rozdzielczo\u015B\u0107 Twojej drukarki termicznej."
+      ]
+    },
+    {
+      "version": "0.2.17",
+      "releaseDate": "2026-06-30",
+      "title": "Obs\u0142uga drukarek biurowych i wektorowy wydruk",
+      "tagline": "Drukuj etykiety zar\u00F3wno na drukarkach termicznych, jak i standardowych drukarkach biurowych.",
+      "features": [
+        {
+          "title": "Automatyczne dopasowanie silnika druku",
+          "benefit": "Bezproblemowy druk na etykieciarkach termicznych ZPL oraz drukarkach biurowych (Epson, HP, Canon, A4, A6).",
+          "howToUse": "Wybierz swoj\u0105 drukark\u0119 w Ustawieniach w zak\u0142adce Drukarka i etykieta."
+        },
+        {
+          "title": "Rozbudowany pasek wyboru nak\u0142adu",
+          "benefit": "Szybkie kafelki (1, 5, 10, 25, 50) i zapami\u0119tywanie domy\u015Blnej liczby kopii.",
+          "howToUse": "Ustaw ilo\u015B\u0107 na pulpicie drukowania."
+        }
+      ],
+      "operatorTips": [
+        "Druk testowy w Ustawieniach automatycznie weryfikuje \u0142\u0105czno\u015B\u0107 z wybran\u0105 drukark\u0105."
+      ]
+    },
+    {
+      "version": "0.2.16",
+      "releaseDate": "2026-06-18",
+      "title": "Automatyczna wysoko\u015B\u0107 wiersza i diagnostyka USB",
+      "tagline": "Elastyczne dopasowanie wysoko\u015Bci tekstu i natychmiastowe wykrywanie od\u0142\u0105czonych drukarek.",
+      "features": [
+        {
+          "title": "Automatyczna wysoko\u015B\u0107 wiersza (Auto)",
+          "benefit": "Wiersz dynamicznie dopasowuje swoj\u0105 wysoko\u015B\u0107 do d\u0142ugo\u015Bci wielowierszowego tekstu.",
+          "howToUse": "W\u0142\u0105cz opcj\u0119 Auto w inspektorze wiersza w edytorze uk\u0142adu."
+        },
+        {
+          "title": "Wykrywanie od\u0142\u0105czonych drukarek USB",
+          "benefit": "Aplikacja sprawdza status fizycznego po\u0142\u0105czenia, zapobiegaj\u0105c blokowaniu kolejki zada\u0144.",
+          "howToUse": "Stan drukarki widoczny jest na dolnym pasku statusu."
+        }
+      ],
+      "operatorTips": [
+        "Autowysoko\u015B\u0107 precyzyjnie uwzgl\u0119dnia wielowierszowy tekst sk\u0142adu produkt\u00F3w."
+      ]
+    },
+    {
+      "version": "0.2.15",
+      "releaseDate": "2026-06-04",
+      "title": "Kolejka wydruk\u00F3w na \u017Cywo i ponawianie 1-klikni\u0119ciem",
+      "tagline": "Podgl\u0105d ostatnich zada\u0144 i b\u0142yskawiczne wznawianie wydruk\u00F3w.",
+      "features": [
+        {
+          "title": "Kolejka ostatnich wydruk\u00F3w",
+          "benefit": "Przejrzysta lista ostatnich prac z czytelnymi kolorowymi plakietkami stanu.",
+          "howToUse": "Widoczna na pulpicie drukowania pod polem skanera."
+        },
+        {
+          "title": "Szybkie akcje Drukuj ponownie i Edytuj",
+          "benefit": "Wznowienie wydruku lub zmiana zmiennych bezpo\u015Brednio z karty kolejki.",
+          "howToUse": "Kliknij Drukuj ponownie na karcie wydruku."
+        }
+      ],
+      "operatorTips": [
+        "Wska\u017Anik diodowy drukarki sygnalizuje gotowo\u015B\u0107 urz\u0105dzenia w czasie rzeczywistym."
+      ]
+    },
+    {
+      "version": "0.2.14",
+      "releaseDate": "2026-05-22",
+      "title": "Nowoczesny pulpit drukowania",
+      "tagline": "Ergonomiczny, wycentrowany obszar roboczy i czytelne pole skanera.",
+      "features": [
+        {
+          "title": "Wyeksponowane pole skanera",
+          "benefit": "Centralny pasek wprowadzania i skanowania kodu kreskowego z autouzupe\u0142nianiem.",
+          "howToUse": "Kliknij pole lub zeskanuj kod czytnikiem."
+        },
+        {
+          "title": "Karta trybu szybkiej edycji [E]",
+          "benefit": "Wygodny kafelek informuj\u0105cy o stanie trybu zmiennych z obs\u0142ug\u0105 klawisza E.",
+          "howToUse": "Naci\u015Bnij klawisz E, aby w\u0142\u0105czy\u0107 edycj\u0119 przed drukiem."
+        }
+      ],
+      "operatorTips": [
+        "Kafelki ilo\u015Bci kopii dynamicznie pod\u015Bwietlaj\u0105 aktualnie wybrany nak\u0142ad."
+      ]
+    },
+    {
+      "version": "0.2.13",
+      "releaseDate": "2026-05-10",
+      "title": "Niezale\u017Cne marginesy i formatowanie Markdown",
+      "tagline": "Precyzyjna kontrola odst\u0119p\u00F3w 2x2 i stylowe wyr\u00F3\u017Cnienia tekstu.",
+      "features": [
+        {
+          "title": "Niezale\u017Cne marginesy wierszy",
+          "benefit": "Siatka 2x2 (G\u00F3ra, D\u00F3\u0142, Lewo, Prawo) dla ka\u017Cdego wiersza w etykiecie.",
+          "howToUse": "Ustaw warto\u015Bci margines\u00F3w w inspektorze wiersza."
+        },
+        {
+          "title": "Obs\u0142uga formatowania tekstu",
+          "benefit": "Pogrubienia, kursywy i podkre\u015Blenia s\u0105 automatycznie renderowane w PDF i na podgl\u0105dzie.",
+          "howToUse": "U\u017Cyj edytora formatowania tekstu w polach."
+        }
+      ],
+      "operatorTips": [
+        "Formatowanie tekstu markdown jest automatycznie konwertowane na czysty tekst dla drukarek ZPL."
+      ]
+    },
+    {
+      "version": "0.2.12",
+      "releaseDate": "2026-04-28",
+      "title": "Ulepszenia ergonomii i czytelno\u015Bci",
+      "tagline": "Wyra\u017Aniejsze ramki focusu i ci\u0105g\u0142a widoczno\u015B\u0107 podpowiedzi.",
+      "features": [
+        {
+          "title": "Zawsze widoczny tekst zast\u0119pczy",
+          "benefit": "Podpowied\u017A w polu skanera nie znika po klikni\u0119ciu, u\u0142atwiaj\u0105c orientacj\u0119 operatora.",
+          "howToUse": "Widoczne w polu kodu kreskowego."
+        },
+        {
+          "title": "Bezpieczne klonowanie etykiet",
+          "benefit": "Blokada zmiany szablonu przy klonowaniu zapobiega przypadkowej utracie powi\u0105zania danych.",
+          "howToUse": "U\u017Cyj akcji Klonuj w module Etykiety."
+        }
+      ],
+      "operatorTips": [
+        "Ramka pola kodu kreskowego pod\u015Bwietla si\u0119 kolorem akcentu po aktywacji."
+      ]
+    },
+    {
+      "version": "0.2.11",
+      "releaseDate": "2026-04-16",
+      "title": "Numeracja Id i szybkie klonowanie",
+      "tagline": "\u0141atwe wyszukiwanie po numerze porz\u0105dkowym i powielanie etykiet.",
+      "features": [
+        {
+          "title": "Numeracja Id w katalogu etykiet",
+          "benefit": "Ka\u017Cda etykieta otrzymuje czytelny numer Id (1, 2, 3...) z mo\u017Cliwo\u015Bci\u0105 sortowania i wyszukiwania.",
+          "howToUse": "Wpisz numer Id w polu wyszukiwania."
+        },
+        {
+          "title": "Szybkie klonowanie etykiet",
+          "benefit": "Tworzenie kopii produktu z unikalnym kodem kreskowym bez ponownego wpisywania wszystkich danych.",
+          "howToUse": "Wybierz etykiet\u0119 i kliknij Klonuj."
+        }
+      ],
+      "operatorTips": [
+        "Edycja kodu kreskowego automatycznie porz\u0105dkuje powi\u0105zany plik w magazynie danych."
+      ]
+    },
+    {
+      "version": "0.2.10",
+      "releaseDate": "2026-04-02",
+      "title": "Bezpieczna obs\u0142uga drukarek i stepper kopii",
+      "tagline": "Precyzyjny dob\u00F3r liczby etykiet i diagnostyka \u0142\u0105czno\u015Bci z urz\u0105dzeniem.",
+      "features": [
+        {
+          "title": "Precyzyjny stepper ilo\u015Bci",
+          "benefit": "Przyciski \u002B/- oraz bezpo\u015Brednie wpisywanie dla szybkiego ustalania nak\u0142adu.",
+          "howToUse": "Zmie\u0144 ilo\u015B\u0107 na pasku drukowania."
+        },
+        {
+          "title": "Pasek stanu drukarki i druk testowy",
+          "benefit": "Wyra\u017Any wska\u017Anik diodowy (zielony/czerwony) i szybki test po\u0142\u0105czenia.",
+          "howToUse": "Kliknij Druk testowy na dolnym pasku."
+        }
+      ],
+      "operatorTips": [
+        "Usuwanie szablonu kaskadowo ostrzega przed skasowaniem powi\u0105zanych etykiet."
+      ]
+    },
+    {
+      "version": "0.2.9",
+      "releaseDate": "2026-03-22",
+      "title": "3-krokowy kreator tworzenia szablonu",
+      "tagline": "Prowadzone tworzenie szablonu z automatycznym produktem wzorcowym.",
+      "features": [
+        {
+          "title": "3-krokowy kreator szablonu",
+          "benefit": "Przejrzysty proces (Pola -\u003E Wzorcowy produkt -\u003E Uk\u0142ad) u\u0142atwiaj\u0105cy konfiguracj\u0119 nowej kategorii produkt\u00F3w.",
+          "howToUse": "Kliknij Dodaj szablon w module Szablony."
+        },
+        {
+          "title": "Wbudowany edytor formatowania tekstu",
+          "benefit": "Formatowanie pogrubie\u0144 i kursyw bezpo\u015Brednio w formularzu produktu.",
+          "howToUse": "Kliknij Formatuj przy polu tekstowym."
+        }
+      ],
+      "operatorTips": [
+        "Podgl\u0105d szablonu automatycznie \u0142aduje pierwszy dost\u0119pny produkt danej kategorii."
+      ]
+    },
+    {
+      "version": "0.2.8",
+      "releaseDate": "2026-03-12",
+      "title": "Formatowanie wieloliniowe i opcje przedrostk\u00F3w",
+      "tagline": "Obs\u0142uga d\u0142ugich opis\u00F3w, \u0142amania wierszy i zaawansowanych prefiks\u00F3w.",
+      "features": [
+        {
+          "title": "Wieloliniowy edytor tekstu",
+          "benefit": "Wprowadzanie d\u0142ugich sk\u0142ad\u00F3w i opis\u00F3w z podzia\u0142em na akapity.",
+          "howToUse": "U\u017Cyj przycisku Nowa linia w oknie formatowania."
+        },
+        {
+          "title": "Zwijana karta opcji przedrostka",
+          "benefit": "Elastyczne w\u0142\u0105czanie i wy\u0142\u0105czanie prefiks\u00F3w w projekcie etykiety.",
+          "howToUse": "Zaznacz Wy\u015Bwietlaj przedrostek w inspektorze pola."
+        }
+      ],
+      "operatorTips": [
+        "Przej\u015Bcie do edycji p\u00F3l automatycznie zapisuje robocze zmiany w projekcie uk\u0142adu."
+      ]
+    },
+    {
+      "version": "0.2.7",
+      "releaseDate": "2026-03-02",
+      "title": "Ujednolicenie stylistyki i wycentrowane tabele",
+      "tagline": "Harmonijne zaokr\u0105glenia, przejrzyste tabele i zoptymalizowana nawigacja.",
+      "features": [
+        {
+          "title": "Ujednolicony design kontrolek",
+          "benefit": "Sp\u00F3jne zaokr\u0105glenia rog\u00F3w, paddingi i p\u0119dzle motywu w ca\u0142ej aplikacji.",
+          "howToUse": "Dzia\u0142a automatycznie we wszystkich oknach."
+        },
+        {
+          "title": "Wycentrowane dane w tabelach",
+          "benefit": "Czytelne, symetryczne wyr\u00F3wnanie kolumn w Historii i Etykietach.",
+          "howToUse": "Widoczne w tabelach danych."
+        }
+      ],
+      "operatorTips": [
+        "Klikni\u0119cie aktywnej zak\u0142adki w menu bocznym resetuje widok do etapu pocz\u0105tkowego."
+      ]
+    },
+    {
+      "version": "0.2.6",
+      "releaseDate": "2026-02-22",
+      "title": "Czysty start aplikacji i uproszczone role p\u00F3l",
+      "tagline": "Gotowo\u015B\u0107 do pracy z w\u0142asn\u0105 baz\u0105 produkt\u00F3w i przejrzyste role.",
+      "features": [
+        {
+          "title": "Czysty start bez zb\u0119dnych pr\u00F3bek",
+          "benefit": "Aplikacja uruchamia si\u0119 z pust\u0105, gotow\u0105 do wprowadzenia w\u0142asnych produkt\u00F3w baz\u0105 danych.",
+          "howToUse": "Dodaj pierwszy szablon lub etykiet\u0119."
+        },
+        {
+          "title": "Uproszczone nazwy r\u00F3l p\u00F3l",
+          "benefit": "Jasny podzia\u0142 na pola Etykiety (produktu), Zmienne druku oraz Sta\u0142e szablonu.",
+          "howToUse": "Wybierz rol\u0119 podczas dodawania p\u00F3l w szablonie."
+        }
+      ],
+      "operatorTips": [
+        "G\u0142\u00F3wny przycisk w edytorze p\u00F3l zapisuje zmiany i przechodzi do edycji uk\u0142adu."
+      ]
+    },
+    {
+      "version": "0.2.5",
+      "releaseDate": "2026-02-15",
+      "title": "Prowadzone projektowanie uk\u0142adu i karty wskaz\u00F3wek",
+      "tagline": "Karty wskaz\u00F3wek krok po kroku i dolny panel akcji w edytorze uk\u0142adu.",
+      "features": [
+        {
+          "title": "Sta\u0142y dolny panel akcji",
+          "benefit": "Przyciski dodawania, przesuwania i usuwania wierszy s\u0105 zawsze pod r\u0119k\u0105.",
+          "howToUse": "Dost\u0119pne na dole edytora uk\u0142adu."
+        },
+        {
+          "title": "Karty wskaz\u00F3wek krok po kroku",
+          "benefit": "Praktyczne porady i podpowiedzi prowadz\u0105ce operatora przez proces projektowania.",
+          "howToUse": "Widoczne w panelu bocznym i banerach."
+        }
+      ],
+      "operatorTips": [
+        "Nowy szablon startuje z czystym uk\u0142adem zoptymalizowanym pod dodanie pierwszego wiersza."
+      ]
+    },
+    {
+      "version": "0.2.4",
+      "releaseDate": "2026-02-08",
+      "title": "Niezale\u017Cna typografia przedrostk\u00F3w i podgl\u0105d na \u017Cywo",
+      "tagline": "W\u0142asne czcionki dla etykiet p\u00F3l i podgl\u0105d na rzeczywistych produktach.",
+      "features": [
+        {
+          "title": "Niezale\u017Cna czcionka przedrostka",
+          "benefit": "Osobny kr\u00F3j, rozmiar i styl dla przedrostka (np. \u0027Producent:\u0027) i warto\u015Bci pola.",
+          "howToUse": "Skonfiguruj opcje przedrostka w inspektorze pola."
+        },
+        {
+          "title": "Podgl\u0105d na rzeczywistym produkcie",
+          "benefit": "Prze\u0142\u0105czanie podgl\u0105du pomi\u0119dzy produktami z bazy w celu weryfikacji uk\u0142adu.",
+          "howToUse": "Kliknij Wybierz z listy pod podgl\u0105dem etykiety."
+        }
+      ],
+      "operatorTips": [
+        "Wykrywanie duplikat\u00F3w zapobiega powielaniu dwukropk\u00F3w i prefiks\u00F3w w tek\u015Bcie."
+      ]
+    },
+    {
+      "version": "0.2.3",
+      "releaseDate": "2026-02-01",
+      "title": "Przejrzysta struktura uk\u0142adu i osie czasu",
+      "tagline": "Wizualne drzewo element\u00F3w i czytelny rejestr zmian.",
+      "features": [
+        {
+          "title": "Wizualne drzewo Struktury",
+          "benefit": "Przejrzyste karty wierszy i kolumn z natychmiastowym pod\u015Bwietlaniem na podgl\u0105dzie.",
+          "howToUse": "Kliknij element w Strukturze, aby go edytowa\u0107."
+        },
+        {
+          "title": "Kompaktowe edytory margines\u00F3w",
+          "benefit": "Wygodna siatka 2x2 do precyzyjnego pozycjonowania element\u00F3w.",
+          "howToUse": "Ustaw marginesy w inspektorze uk\u0142adu."
+        }
+      ],
+      "operatorTips": [
+        "Zaznaczone zak\u0142adki u\u017Cywaj\u0105 dedykowanych kolor\u00F3w motywu dla wyra\u017Anego kontrastu."
+      ]
+    },
+    {
+      "version": "0.2.2",
+      "releaseDate": "2026-01-25",
+      "title": "Eksport PDF 1:1 i precyzyjne kody kreskowe",
+      "tagline": "Generowanie plik\u00F3w PDF w dok\u0142adnej skali i ujednolicony pasek statusu.",
+      "features": [
+        {
+          "title": "Eksport etykiet do formatu PDF",
+          "benefit": "Generowanie plik\u00F3w PDF w dok\u0142adnej skali 1:1 zgodnej z rozmiarem i DPI drukarki.",
+          "howToUse": "Kliknij Pobierz PDF w edytorze uk\u0142adu lub katalogu etykiet."
+        },
+        {
+          "title": "Precyzyjny podgl\u0105d kod\u00F3w kreskowych",
+          "benefit": "Paski kod\u00F3w EAN-13 i Code128 renderowane zgodnie ze standardem ZPL.",
+          "howToUse": "Dodaj element kodu kreskowego do uk\u0142adu."
+        }
+      ],
+      "operatorTips": [
+        "Komunikaty powodzenia i b\u0142\u0119d\u00F3w zosta\u0142y ujednolicone do wsp\u00F3lnego dolnego paska."
+      ]
+    },
+    {
+      "version": "0.2.1",
+      "releaseDate": "2026-01-18",
+      "title": "Przegl\u0105d szablon\u00F3w i edycja wierszy",
+      "tagline": "Du\u017Cy podgl\u0105d szablonu i elastyczne pozycjonowanie kolumn.",
+      "features": [
+        {
+          "title": "Centrum szablon\u00F3w z du\u017Cym podgl\u0105dem",
+          "benefit": "Wygodny przegl\u0105d zdefiniowanych kategorii z podgl\u0105dem etykiety na \u017Cywo.",
+          "howToUse": "Otw\u00F3rz Szablony w menu bocznym."
+        },
+        {
+          "title": "Proporcjonalne wiersze i kolumny",
+          "benefit": "Dzielenie etykiety na wiersze o procentowej wysoko\u015Bci z podzia\u0142em na kolumny.",
+          "howToUse": "Dodaj wiersze w edytorze uk\u0142adu."
+        }
+      ],
+      "operatorTips": [
+        "Edycja uk\u0142adu dzia\u0142a na wersji roboczej a\u017C do momentu klikni\u0119cia Zapisz uk\u0142ad."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "releaseDate": "2026-01-10",
+      "title": "Pe\u0142na wieloj\u0119zyczno\u015B\u0107 EN/PL i motywy Fluent",
+      "tagline": "Dwuj\u0119zyczny interfejs u\u017Cytkownika i nowoczesne motywy Jasny oraz Ciemny.",
+      "features": [
+        {
+          "title": "Wyb\u00F3r j\u0119zyka interfejsu (Polski / English)",
+          "benefit": "B\u0142yskawiczne prze\u0142\u0105czanie j\u0119zyka bez restartu aplikacji.",
+          "howToUse": "Wybierz j\u0119zyk w zak\u0142adce Ustawienia -\u003E Wygl\u0105d."
+        },
+        {
+          "title": "Nowoczesne motywy Fluent (Jasny i Ciemny)",
+          "benefit": "Dopracowane style wizualne zoptymalizowane pod k\u0105tem czytelno\u015Bci.",
+          "howToUse": "Wybierz motyw w Ustawieniach w zak\u0142adce Wygl\u0105d."
+        }
+      ],
+      "operatorTips": [
+        "Rozszerzono katalog rozmiar\u00F3w etykiet o popularne formaty europejskie i polskie."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "releaseDate": "2026-01-02",
+      "title": "Wczesna wersja Alpha (Prototyp MVP)",
+      "tagline": "Pocz\u0105tek projektu: wczesny prototyp potoku druku etykiet i lokalny magazyn danych JSON.",
+      "features": [
+        {
+          "title": "Wczesny potok druku etykiet",
+          "benefit": "Wst\u0119pne wyszukiwanie produkt\u00F3w po kodzie kreskowym i bezpo\u015Bredni wydruk demonstracyjny.",
+          "howToUse": "Zeskanuj kod kreskowy i naci\u015Bnij Enter."
+        },
+        {
+          "title": "Lokalny magazyn JSON bez konfiguracji bazy",
+          "benefit": "Wszystkie etykiety, szablony i ustawienia zapisywane s\u0105 lokalnie w bezpiecznych plikach JSON.",
+          "howToUse": "Aplikacja dzia\u0142a w 100% offline od pierwszego uruchomienia."
+        }
+      ],
+      "operatorTips": [
+        "W Ustawieniach mo\u017Cesz poda\u0107 dok\u0142adny wymiar etykiet w milimetrach oraz rozdzielczo\u015B\u0107 DPI."
+      ]
+    }
+  ]
+}

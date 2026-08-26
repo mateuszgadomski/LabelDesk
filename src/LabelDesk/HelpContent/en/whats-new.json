@@ -1,0 +1,590 @@
+{
+  "releases": [
+    {
+      "version": "1.0.1",
+      "releaseDate": "2026-08-26",
+      "title": "Import screens follow UI language",
+      "tagline": "Import wizard, mapping, and rule examples now match English or Polish.",
+      "features": [
+        {
+          "title": "Import UI in your language",
+          "benefit": "Wizard steps, column headers, rule tips, and the preview modal use the same language as the rest of the app.",
+          "howToUse": "Set language in Settings, then open Import - labels and examples update with EN or PL."
+        },
+        {
+          "title": "Localized rule examples",
+          "benefit": "The step-by-step extraction guide shows scenarios and sample text suited to the active language.",
+          "howToUse": "On Import, open Guide and examples (or See step-by-step examples) and pick a case from the list."
+        }
+      ],
+      "operatorTips": [
+        "If Import still shows the wrong language, switch language in Settings and reopen Import.",
+        "Tutorial samples for English use Ingredients: markers; Polish keeps Skład: examples."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "releaseDate": "2026-08-25",
+      "title": "First full public release",
+      "tagline": "LabelDesk 1.0 - the first full public build for everyday label work.",
+      "features": [
+        {
+          "title": "Ready for daily use",
+          "benefit": "One stable release with print, templates, Help, and import polished together.",
+          "howToUse": "Install or update to 1.0.0, then open Print or Templates from the sidebar."
+        },
+        {
+          "title": "Help content that ships with the app",
+          "benefit": "Guide and What\u0027s New load from language files, so tips stay aligned with each release.",
+          "howToUse": "Open Help - Guide or What\u0027s New. Switch language in Settings if needed."
+        },
+        {
+          "title": "Vertical spacing that sticks",
+          "benefit": "Space evenly and related Vertical content modes stay selected after you reopen a template.",
+          "howToUse": "In Layout scope set Vertical content, Save layout, leave and open the template again."
+        },
+        {
+          "title": "Wider scrollbars",
+          "benefit": "Scroll thumbs are thicker and easier to grab on long pages.",
+          "howToUse": "Scroll Help, Settings, or any long list - use the side bar."
+        }
+      ],
+      "operatorTips": [
+        "This is the first full public release - prefer 1.0.0 over any 0.4.x preview builds from the same day.",
+        "Remember to Save layout after changing Vertical content."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "releaseDate": "2026-08-25",
+      "title": "Dynamic values, Help hub and print parity",
+      "tagline": "Dynamic fields, redesigned Help, layout tools, and 1:1 thermal print with Polish characters.",
+      "features": [
+        {
+          "title": "New Field Role: Dynamic Value",
+          "benefit": "Labels can now automatically insert today\u0027s date, calculate expiration dates (e.g. \u002B30 days, \u002B6 months), or pick random greetings on each print.",
+          "howToUse": "In Templates, set field role to Dynamic and click Set to configure parameters with live preview."
+        },
+        {
+          "title": "Visual Rule Editor with Test Re-roll",
+          "benefit": "Dedicated modal allows intuitive mode selection and instant testing with the Re-roll button.",
+          "howToUse": "Available by clicking Set next to any dynamic field in template editing."
+        },
+        {
+          "title": "Master-Detail Help Hub",
+          "benefit": "Instant search across operator guides, user-focused What\u0027s New, and full technical Devlog.",
+          "howToUse": "Open Help from the application navigation sidebar."
+        },
+        {
+          "title": "Decorative Row Dividers",
+          "benefit": "Enable a delicate horizontal separator line (0.5 pt) above or below any row with balanced symmetric margins and adjustable width/thickness.",
+          "howToUse": "In layout editing, select a row and toggle Divider above row or Divider below row."
+        },
+        {
+          "title": "Automated Vertical Row Distribution (Space between / around / evenly)",
+          "benefit": "Evenly distribute rows along the vertical axis of the label without needing to manually tweak row gap percentages.",
+          "howToUse": "In layout editing (Layout scope), pick an option from the Vertical alignment dropdown: Space between, Space around, or Space evenly."
+        },
+        {
+          "title": "1:1 thermal print with Polish characters",
+          "benefit": "Preview, PDF, and thermal labels match - including Polish glyphs and spacing.",
+          "howToUse": "Print a label with Polish text, or use Settings test print."
+        },
+        {
+          "title": "Template Bold and Italic on the label",
+          "benefit": "B/I toggles in layout editing print correctly even for fonts without a dedicated Bold face.",
+          "howToUse": "Select a field, enable B or I, save the layout, and print."
+        },
+        {
+          "title": "Clearer barcode digits",
+          "benefit": "Numbers under the barcode bars are larger and easier to read.",
+          "howToUse": "Keep Show barcode text on for the barcode field."
+        },
+        {
+          "title": "Decimal row and column gaps",
+          "benefit": "Gaps accept values like 0.5 or 1.5, not only whole numbers.",
+          "howToUse": "In layout editing type e.g. 0.5 and leave the field."
+        }
+      ],
+      "operatorTips": [
+        "The \u0027Space between\u0027 mode automatically pushes the top row to the top and bottom row to the bottom, spacing middle rows with perfectly equal gaps.",
+        "Newly added layout rows and fields are instantly centered horizontally and vertically, with label prefix off by default.",
+        "Dynamic fields are skipped in pre-print quick edit dialogs to keep operator workflows swift.",
+        "Evaluated dynamic values are permanently recorded in print history.",
+        "Both 0,5 and 0.5 are accepted for gaps."
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "releaseDate": "2026-08-11",
+      "title": "Floating Background HUD \u0026 Scan Mode",
+      "tagline": "Scan and print labels while browsing or watching videos without window switching.",
+      "features": [
+        {
+          "title": "Transparent Floating HUD Overlay",
+          "benefit": "The app minimizes into a sleek transparent bar in the screen corner without covering active apps.",
+          "howToUse": "Press B on the main screen to activate background HUD mode."
+        },
+        {
+          "title": "Global Barcode Scanner Hooking",
+          "benefit": "Barcode scanners work seamlessly in the background without typing code digits into active web pages.",
+          "howToUse": "Simply scan any product barcode at any time."
+        },
+        {
+          "title": "Quick Shortcuts with Left ALT (LALT)",
+          "benefit": "In background mode, press LALT \u002B E to edit print variables or LALT \u002B B to restore the full window.",
+          "howToUse": "Hold Left ALT and press E or B."
+        }
+      ],
+      "operatorTips": [
+        "A green badge on the widget immediately confirms successful label printing with product name and EAN."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "releaseDate": "2026-07-28",
+      "title": "Batch Import from Excel \u0026 CSV",
+      "tagline": "Rapidly import thousands of products from e-commerce platforms and spreadsheets.",
+      "features": [
+        {
+          "title": "Excel (.xlsx, .xls) and CSV File Support",
+          "benefit": "Import your entire product database from spreadsheet files.",
+          "howToUse": "Open Import in the sidebar or click Import on the labels toolbar."
+        },
+        {
+          "title": "Smart Text Extraction Rules",
+          "benefit": "Automatically clean HTML formatting and extract ingredient lists or parameters from long descriptions.",
+          "howToUse": "Configure transformation rules in Step 2 of the import wizard."
+        },
+        {
+          "title": "Interactive Tutorial \u0026 Examples Guide",
+          "benefit": "Dedicated modal with proven configuration recipes for real-world file formats.",
+          "howToUse": "Click Instructions \u0026 Examples in the import wizard."
+        }
+      ],
+      "operatorTips": [
+        "The live preview table at the bottom verifies extracted data before running the import."
+      ]
+    },
+    {
+      "version": "0.2.18",
+      "releaseDate": "2026-07-14",
+      "title": "Template Editor \u0026 PDF Export Improvements",
+      "tagline": "Quick toolbar output actions and refined layout editor ergonomics.",
+      "features": [
+        {
+          "title": "Toolbar PDF Export \u0026 Quick Print",
+          "benefit": "Download PDF files and print labels directly from the top toolbar in the Labels view.",
+          "howToUse": "Select a product and click Print or Download PDF."
+        },
+        {
+          "title": "Pinned Field Editor Header",
+          "benefit": "Template name and Add Field button stay permanently pinned at the top while scrolling.",
+          "howToUse": "Active in template field editing."
+        }
+      ],
+      "operatorTips": [
+        "Generated PDF documents match your thermal printer geometry and DPI 1:1."
+      ]
+    },
+    {
+      "version": "0.2.17",
+      "releaseDate": "2026-06-30",
+      "title": "Office Printer Support \u0026 Vector Print Pipeline",
+      "tagline": "Print to both thermal ZPL roll printers and standard office sheet printers.",
+      "features": [
+        {
+          "title": "Automatic Print Engine Adaptation",
+          "benefit": "Native ZPL for thermal printers and high-resolution vector output for office inkjet/laser devices.",
+          "howToUse": "Select any printer in Settings under Printer \u0026 label."
+        },
+        {
+          "title": "Enhanced Quantity Selection Bar",
+          "benefit": "Fast preset chips (1, 5, 10, 25, 50) and default copy count persistence.",
+          "howToUse": "Click quantity presets on the main print screen."
+        }
+      ],
+      "operatorTips": [
+        "The test print function in Settings automatically verifies communication with your selected printer."
+      ]
+    },
+    {
+      "version": "0.2.16",
+      "releaseDate": "2026-06-18",
+      "title": "Auto Row Height \u0026 Hardware Diagnostics",
+      "tagline": "Responsive row height calculations and automatic USB printer offline detection.",
+      "features": [
+        {
+          "title": "Automatic Row Height (Auto)",
+          "benefit": "Row height automatically adapts to wrap multi-line text and ingredients cleanly.",
+          "howToUse": "Toggle Auto height in the row inspector in the layout editor."
+        },
+        {
+          "title": "USB Offline Detection",
+          "benefit": "Inspects Win32 print queue status to prevent ghost jobs when printers are unplugged.",
+          "howToUse": "Printer status is displayed on the bottom status line."
+        }
+      ],
+      "operatorTips": [
+        "Auto height accurately calculates multi-line wrapping based on sample product data."
+      ]
+    },
+    {
+      "version": "0.2.15",
+      "releaseDate": "2026-06-04",
+      "title": "Live Print Queue \u0026 One-Click Reprinting",
+      "tagline": "Monitor recent print jobs and reprint identical labels with one click.",
+      "features": [
+        {
+          "title": "Live Recent Prints Queue",
+          "benefit": "Clear list of recent print jobs with real-time status badges (Printing, Completed, Failed).",
+          "howToUse": "Displayed on the print dashboard beneath the scanner input."
+        },
+        {
+          "title": "One-Click Reprint \u0026 Edit Actions",
+          "benefit": "Instantly reprint or tweak variable values directly from queue cards.",
+          "howToUse": "Click Reprint on any recent job."
+        }
+      ],
+      "operatorTips": [
+        "The printer status dot reflects real-time device readiness."
+      ]
+    },
+    {
+      "version": "0.2.14",
+      "releaseDate": "2026-05-22",
+      "title": "Modern Centered Print Dashboard",
+      "tagline": "Focused hero barcode input and ergonomic workflow controls.",
+      "features": [
+        {
+          "title": "Hero Barcode Scanner Bar",
+          "benefit": "Prominent centered barcode input with instant search and automatic focus.",
+          "howToUse": "Scan or type barcodes on the main screen."
+        },
+        {
+          "title": "Edit Mode Indicator Card [E]",
+          "benefit": "Interactive card displaying variable edit state with keyboard shortcut toggle.",
+          "howToUse": "Press E to toggle variable editing before printing."
+        }
+      ],
+      "operatorTips": [
+        "Quantity preset chips dynamically highlight the matching active copy count."
+      ]
+    },
+    {
+      "version": "0.2.13",
+      "releaseDate": "2026-05-10",
+      "title": "Independent Margins \u0026 Markdown Text Rendering",
+      "tagline": "Precision 2x2 margin controls and rich text formatting support.",
+      "features": [
+        {
+          "title": "Independent Row Margins",
+          "benefit": "Configure 2x2 per-side margins (Top, Bottom, Left, Right) for each row.",
+          "howToUse": "Adjust margin values in the row inspector."
+        },
+        {
+          "title": "Rich Text Formatting",
+          "benefit": "Bold, italic, and underline markdown styles render as true typography in previews and PDF exports.",
+          "howToUse": "Use the rich text toolbar in field editors."
+        }
+      ],
+      "operatorTips": [
+        "Markdown syntax is automatically converted to plain text for physical ZPL printers."
+      ]
+    },
+    {
+      "version": "0.2.12",
+      "releaseDate": "2026-04-28",
+      "title": "Ergonomics \u0026 Visual Clarity",
+      "tagline": "Persistent placeholder hints, clear focus rings, and safe label cloning.",
+      "features": [
+        {
+          "title": "Persistent Barcode Placeholder",
+          "benefit": "Field guidance remains visible upon focus to assist operators.",
+          "howToUse": "Active in the hero barcode scanner field."
+        },
+        {
+          "title": "Safe Label Cloning",
+          "benefit": "Template selection is locked during cloning to preserve original schema integrity.",
+          "howToUse": "Click Clone in the Labels catalog."
+        }
+      ],
+      "operatorTips": [
+        "The barcode input border highlights in accent color on focus for clearer feedback."
+      ]
+    },
+    {
+      "version": "0.2.11",
+      "releaseDate": "2026-04-16",
+      "title": "Sequential ID Tracking \u0026 Product Cloning",
+      "tagline": "Clean numeric product IDs and one-click label duplication.",
+      "features": [
+        {
+          "title": "Sequential Product IDs",
+          "benefit": "Clean numeric IDs (1, 2, 3...) with instant search and column sorting.",
+          "howToUse": "Type an ID number into the search bar."
+        },
+        {
+          "title": "Rapid Label Cloning",
+          "benefit": "Create duplicate products with a unique barcode while retaining all field attributes.",
+          "howToUse": "Select a label and click Clone."
+        }
+      ],
+      "operatorTips": [
+        "Editing a barcode automatically cleans up the previous storage file on disk."
+      ]
+    },
+    {
+      "version": "0.2.10",
+      "releaseDate": "2026-04-02",
+      "title": "Safe Printer Management \u0026 Quantity Stepper",
+      "tagline": "Precision copy count stepper and instant printer diagnostic tools.",
+      "features": [
+        {
+          "title": "Quantity Stepper Controls",
+          "benefit": "Increment/decrement stepper buttons alongside direct numerical input.",
+          "howToUse": "Adjust copy quantity on the main print screen."
+        },
+        {
+          "title": "Status Bar \u0026 Diagnostic Test Print",
+          "benefit": "Real-time status dot indicator and one-click connection test.",
+          "howToUse": "Click Test print on the bottom status bar."
+        }
+      ],
+      "operatorTips": [
+        "Template deletion prompts with cascade warning if associated products exist."
+      ]
+    },
+    {
+      "version": "0.2.9",
+      "releaseDate": "2026-03-22",
+      "title": "3-Step Guided Template Wizard",
+      "tagline": "Step-by-step template creation with automatic sample product pairing.",
+      "features": [
+        {
+          "title": "3-Step Template Wizard",
+          "benefit": "Guided creation workflow (Fields -\u003E Sample Product -\u003E Layout) for setting up label categories.",
+          "howToUse": "Click Add Template in Templates."
+        },
+        {
+          "title": "Rich Text Formatting Dialog",
+          "benefit": "Dedicated formatting dialog for styling product names and text fields.",
+          "howToUse": "Click Format next to any text field."
+        }
+      ],
+      "operatorTips": [
+        "Template previews automatically load the first available product of that category."
+      ]
+    },
+    {
+      "version": "0.2.8",
+      "releaseDate": "2026-03-12",
+      "title": "Multiline Text \u0026 Configurable Field Prefixes",
+      "tagline": "Support for multiline descriptions and collapsible prefix configuration.",
+      "features": [
+        {
+          "title": "Multiline Rich Text Editing",
+          "benefit": "Input long ingredient lists and paragraphs with clean line wrapping.",
+          "howToUse": "Use the Newline button in the text editor."
+        },
+        {
+          "title": "Collapsible Prefix Options",
+          "benefit": "Toggle and customize field label prefixes with dedicated typography.",
+          "howToUse": "Enable Show prefix in the element inspector."
+        }
+      ],
+      "operatorTips": [
+        "Navigating to field editing automatically saves dirty layout drafts."
+      ]
+    },
+    {
+      "version": "0.2.7",
+      "releaseDate": "2026-03-02",
+      "title": "Visual Harmony \u0026 Centered Data Grids",
+      "tagline": "Consistent control corner radii, uniform margins, and clean data tables.",
+      "features": [
+        {
+          "title": "Unified Design Tokens",
+          "benefit": "Consistent corner radii, panel paddings, and theme palettes across all views.",
+          "howToUse": "Active throughout the application."
+        },
+        {
+          "title": "Centered Table Headers \u0026 Cells",
+          "benefit": "Balanced column alignment in History and Label data grids.",
+          "howToUse": "Viewable in data tables."
+        }
+      ],
+      "operatorTips": [
+        "Clicking an active navigation tab resets that view back to its overview state."
+      ]
+    },
+    {
+      "version": "0.2.6",
+      "releaseDate": "2026-02-22",
+      "title": "Clean App Bootstrap \u0026 Simplified Field Roles",
+      "tagline": "Fresh start for custom catalog data and intuitive field role naming.",
+      "features": [
+        {
+          "title": "Clean Production Bootstrap",
+          "benefit": "Launches without hardcoded sample products for immediate real-world use.",
+          "howToUse": "Create your first template or label."
+        },
+        {
+          "title": "Simplified Role Terminology",
+          "benefit": "Intuitive roles (Label, Variable, Constant) across all dialogs.",
+          "howToUse": "Choose field roles when defining templates."
+        }
+      ],
+      "operatorTips": [
+        "The primary action in field editing saves changes and transitions into layout mode."
+      ]
+    },
+    {
+      "version": "0.2.5",
+      "releaseDate": "2026-02-15",
+      "title": "Guided Layout Designer \u0026 Step Banners",
+      "tagline": "Step-by-step onboarding cards and sticky action bar in layout editor.",
+      "features": [
+        {
+          "title": "Sticky Bottom Action Panel",
+          "benefit": "Dedicated bar for adding, reordering, and removing rows and elements.",
+          "howToUse": "Located at the bottom of the layout editor."
+        },
+        {
+          "title": "Step-by-Step Onboarding Banners",
+          "benefit": "Actionable guidance banners explaining row and column design workflows.",
+          "howToUse": "Displayed in the sidebar and editor headers."
+        }
+      ],
+      "operatorTips": [
+        "Creating a new template starts with a clean blank canvas ready for your first row."
+      ]
+    },
+    {
+      "version": "0.2.4",
+      "releaseDate": "2026-02-08",
+      "title": "Prefix Typography \u0026 Live Catalog Previews",
+      "tagline": "Independent prefix font styling and real product preview switching.",
+      "features": [
+        {
+          "title": "Independent Prefix Typography",
+          "benefit": "Customize font family, size, and weight for field label prefixes independently.",
+          "howToUse": "Open advanced prefix settings in field inspector."
+        },
+        {
+          "title": "Real Product Preview Switching",
+          "benefit": "Preview designs with actual database records to ensure text fits properly.",
+          "howToUse": "Click Choose from list below the canvas."
+        }
+      ],
+      "operatorTips": [
+        "Duplicate prefix detection prevents double colon or prefix duplication."
+      ]
+    },
+    {
+      "version": "0.2.3",
+      "releaseDate": "2026-02-01",
+      "title": "Layout Tree Hierarchy \u0026 Compact Margins",
+      "tagline": "Clear structure tree navigation and compact 2x2 margin controls.",
+      "features": [
+        {
+          "title": "Visual Structure Tree",
+          "benefit": "Intuitive row and slot cards with synchronized canvas selection.",
+          "howToUse": "Click any item in Structure to inspect and edit."
+        },
+        {
+          "title": "Compact 2x2 Margin Grid",
+          "benefit": "Symmetrical margin inputs for fast spacing adjustments.",
+          "howToUse": "Adjust margin boxes in inspector panels."
+        }
+      ],
+      "operatorTips": [
+        "Selected tabs use dedicated theme colors for optimal contrast in both themes."
+      ]
+    },
+    {
+      "version": "0.2.2",
+      "releaseDate": "2026-01-25",
+      "title": "1:1 Scale PDF Export \u0026 Barcode Rendering",
+      "tagline": "True-to-scale PDF generation and ZPL-compliant barcode rendering.",
+      "features": [
+        {
+          "title": "1:1 True-to-Scale PDF Export",
+          "benefit": "Export label designs to PDF matching configured millimeter dimensions and DPI.",
+          "howToUse": "Click Download PDF in layout or labels."
+        },
+        {
+          "title": "ZPL-Compliant Barcode Preview",
+          "benefit": "Pixel-precise EAN-13 and Code128 bars matching physical thermal output.",
+          "howToUse": "Place barcode fields in your label layout."
+        }
+      ],
+      "operatorTips": [
+        "Status messages and errors are unified to the shared bottom bar with auto-dismiss timers."
+      ]
+    },
+    {
+      "version": "0.2.1",
+      "releaseDate": "2026-01-18",
+      "title": "Template Overview \u0026 Multi-Column Rows",
+      "tagline": "Large template preview workspace and proportional row grid editing.",
+      "features": [
+        {
+          "title": "Template Hub with Large Canvas",
+          "benefit": "Preview template designs and manage field schemas in one integrated view.",
+          "howToUse": "Navigate to Templates in the sidebar."
+        },
+        {
+          "title": "Proportional Rows \u0026 Columns",
+          "benefit": "Divide labels into percentage-height rows with up to 4 columns each.",
+          "howToUse": "Add and configure rows in the layout editor."
+        }
+      ],
+      "operatorTips": [
+        "Layout edits operate in draft mode until clicking Save layout."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "releaseDate": "2026-01-10",
+      "title": "Bilingual Interface (EN/PL) \u0026 Fluent Themes",
+      "tagline": "Instant language switching and polished Light and Dark Fluent themes.",
+      "features": [
+        {
+          "title": "Bilingual UI (English \u0026 Polish)",
+          "benefit": "Full localization across all screens and messages with instant switching.",
+          "howToUse": "Change language in Settings -\u003E Appearance."
+        },
+        {
+          "title": "Fluent Light \u0026 Dark Themes",
+          "benefit": "High-contrast, operator-friendly styling designed for all lighting conditions.",
+          "howToUse": "Select theme in Settings -\u003E Appearance."
+        }
+      ],
+      "operatorTips": [
+        "Expanded label size presets with popular European and Polish thermal formats."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "releaseDate": "2026-01-02",
+      "title": "Early Alpha (Foundation MVP)",
+      "tagline": "Project kickoff: early print pipeline prototype and local JSON data storage.",
+      "features": [
+        {
+          "title": "Early Barcode Scan-to-Print Pipeline",
+          "benefit": "Initial product barcode lookup and direct thermal printing prototype.",
+          "howToUse": "Scan a barcode and press Enter."
+        },
+        {
+          "title": "Zero-Config Local JSON Storage",
+          "benefit": "Self-contained local data files with 100% offline operation and no database setup required.",
+          "howToUse": "Ready out of the box."
+        }
+      ],
+      "operatorTips": [
+        "Configure exact label width/height in millimeters and DPI in Settings."
+      ]
+    }
+  ]
+}

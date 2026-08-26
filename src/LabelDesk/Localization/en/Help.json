@@ -1,0 +1,20 @@
+{
+  "Help.Title": "Help & Guides",
+  "Help.Guide": "User Guide",
+  "Help.WhatsNew": "What's New",
+  "Help.Changelog": "Devlog",
+  "Help.Security": "Security",
+  "Help.License": "License",
+  "Help.SearchPlaceholder": "Search guide...",
+  "Help.SearchResults": "Results: {0}",
+  "Help.NoTopicsFound": "No topics matched your search.",
+  "Help.StepsTitle": "Step-by-step guidance:",
+  "Help.ShortcutsTitle": "Keyboard shortcuts:",
+  "Help.TipsTitle": "Tips & best practices:",
+  "Help.FeaturesTitle": "Key user-facing features:",
+  "Help.HowToUseTitle": "How to use in practice:",
+  "Help.OperatorTipsTitle": "Operator tips:",
+  "Help.NotFound": "Document not found.",
+  "Help.LoadFailed": "Could not load the document.",
+  "Help.Unavailable": "This document is not available."
+}

@@ -1,0 +1,167 @@
+<UserControl x:Class="LabelDesk.Controls.TipGuidePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:LabelDesk.Controls"
+             xmlns:ui="clr-namespace:LabelDesk.Ui"
+             xmlns:conv="clr-namespace:LabelDesk.Converters"
+             x:Name="Root">
+  <UserControl.Resources>
+    <conv:NullOrEmptyToVisibilityConverter x:Key="NonEmptyVis" />
+    <conv:BoolToVisibilityConverter x:Key="BoolVis" />
+    <ItemsPanelTemplate x:Key="TipGuideRailItemsPanel">
+      <StackPanel />
+    </ItemsPanelTemplate>
+    <ItemsPanelTemplate x:Key="TipGuideBannerItemsPanel">
+      <UniformGrid Rows="1" />
+    </ItemsPanelTemplate>
+
+    <DataTemplate x:Key="TipGuideRailItemTemplate" DataType="{x:Type ui:TipGuideItem}">
+      <DockPanel Style="{StaticResource TipBulletRowStyle}">
+        <Border x:Name="NumberMarker"
+                Style="{StaticResource TipBulletMarkerStyle}"
+                DockPanel.Dock="Left">
+          <TextBlock Text="{Binding Marker}" Style="{StaticResource TipBulletMarkerTextStyle}" />
+        </Border>
+        <TextBlock x:Name="DashMarker"
+                   Style="{StaticResource TipBulletDashStyle}"
+                   DockPanel.Dock="Left"
+                   Visibility="Collapsed" />
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{Binding Title}"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource PrimaryText}"
+                     Margin="0,0,0,2"
+                     Visibility="{Binding HasTitle, Converter={StaticResource BoolVis}}" />
+          <TextBlock controls:FormattedTextHelper.Markdown="{Binding Text}"
+                     TextWrapping="Wrap">
+            <TextBlock.Style>
+              <Style TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                <Setter Property="FontWeight" Value="Normal" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Emphasize}" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </TextBlock.Style>
+          </TextBlock>
+        </StackPanel>
+      </DockPanel>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Marker}" Value="-">
+          <Setter TargetName="NumberMarker" Property="Visibility" Value="Collapsed" />
+          <Setter TargetName="DashMarker" Property="Visibility" Value="Visible" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TipGuideBannerItemTemplate" DataType="{x:Type ui:TipGuideItem}">
+      <Grid Margin="0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0" Margin="14,0,14,0" LastChildFill="True">
+          <Border x:Name="NumberMarker"
+                  Style="{StaticResource TipBulletMarkerStyle}"
+                  DockPanel.Dock="Left"
+                  Margin="0,0,10,0"
+                  VerticalAlignment="Top">
+            <TextBlock Text="{Binding Marker}" Style="{StaticResource TipBulletMarkerTextStyle}" />
+          </Border>
+          <TextBlock x:Name="DashMarker"
+                     Style="{StaticResource TipBulletDashStyle}"
+                     DockPanel.Dock="Left"
+                     Margin="0,0,6,0"
+                     VerticalAlignment="Top"
+                     Visibility="Collapsed" />
+          <StackPanel VerticalAlignment="Top">
+            <TextBlock Text="{Binding Title}"
+                       FontWeight="SemiBold"
+                       FontSize="13"
+                       Foreground="{DynamicResource PrimaryText}"
+                       Margin="0,0,0,2"
+                       Visibility="{Binding HasTitle, Converter={StaticResource BoolVis}}" />
+            <TextBlock controls:FormattedTextHelper.Markdown="{Binding Text}"
+                       TextWrapping="Wrap"
+                       FontSize="12">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+                  <Setter Property="FontWeight" Value="Normal" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Emphasize}" Value="True">
+                      <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+                      <Setter Property="FontWeight" Value="SemiBold" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </StackPanel>
+        </DockPanel>
+
+        <!-- Semi-transparent divider between horizontal tip columns (hidden on the last item) -->
+        <Border Grid.Column="1"
+                Width="1"
+                Background="{DynamicResource BorderBrush}"
+                Opacity="0.4"
+                VerticalAlignment="Stretch"
+                Margin="0,2,0,2"
+                Visibility="{Binding ShowDivider, Converter={StaticResource BoolVis}}" />
+      </Grid>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Marker}" Value="-">
+          <Setter TargetName="NumberMarker" Property="Visibility" Value="Collapsed" />
+          <Setter TargetName="DashMarker" Property="Visibility" Value="Visible" />
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <Border x:Name="RootBorder" Style="{StaticResource OnboardingPanelStyle}">
+    <DockPanel LastChildFill="True">
+      <StackPanel x:Name="HeaderBlock" DockPanel.Dock="Top" Orientation="Horizontal" Margin="14,0,14,0">
+        <TextBlock x:Name="TitleText"
+                   Text="{Binding Title, ElementName=Root}"
+                   FontWeight="SemiBold"
+                   FontSize="15"
+                   VerticalAlignment="Center"
+                   Margin="0"
+                   Visibility="{Binding Title, ElementName=Root, Converter={StaticResource NonEmptyVis}}" />
+        <Border x:Name="HeaderDivider"
+                Width="1"
+                Background="{DynamicResource BorderBrush}"
+                Opacity="0.4"
+                Height="14"
+                VerticalAlignment="Center"
+                Margin="10,0,10,0"
+                Visibility="Collapsed" />
+        <TextBlock x:Name="ProgressText"
+                   Text="{Binding Progress, ElementName=Root}"
+                   Foreground="{DynamicResource AccentBrush}"
+                   FontSize="12"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center"
+                   Margin="0"
+                   Visibility="{Binding Progress, ElementName=Root, Converter={StaticResource NonEmptyVis}}" />
+      </StackPanel>
+
+      <!-- Horizontal separator between header (title + progress) and tips content below -->
+      <Border x:Name="HeaderBottomSeparator"
+              DockPanel.Dock="Top"
+              Height="1"
+              Background="{DynamicResource BorderBrush}"
+              Opacity="0.35"
+              Margin="14,8,14,10"
+              Visibility="Collapsed" />
+
+      <ItemsControl x:Name="ItemsHost"
+                    ItemsSource="{Binding Items, ElementName=Root}"
+                    HorizontalContentAlignment="Stretch" />
+    </DockPanel>
+  </Border>
+</UserControl>

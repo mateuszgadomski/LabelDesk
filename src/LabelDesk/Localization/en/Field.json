@@ -1,0 +1,28 @@
+{
+  "Field.name": "Name",
+  "Field.batchNumber": "Batch number",
+  "Field.composition": "Composition",
+  "Field.producer": "Producer",
+  "Field.barcode": "Barcode",
+  "Field.expiryDate": "Expiry date",
+  "Field.weight": "Weight",
+  "Field.Role.Product": "Label",
+  "Field.Role.PrintVariable": "Variable",
+  "Field.Role.TypeConstant": "Constant",
+  "Field.Role.Dynamic": "Dynamic",
+  "Field.Dynamic.SummaryRandom": "Random text ({0})",
+  "Field.Dynamic.SummaryCurrentDate": "Date ({0})",
+  "Field.Dynamic.SummaryOffset": "Date +{0} {1} ({2})",
+  "Field.Dynamic.SummaryRandomDate": "Random date (+{0}..+{1} mo)",
+  "Field.Dynamic.SummaryPattern": "Custom pattern",
+  "Field.Dynamic.SummaryDefault": "Dynamic rule",
+  "Field.Dynamic.Configure": "Set",
+  "Field.Dynamic.ConfigureTooltip": "Click to configure dynamic rule...",
+  "Field.Dynamic.UnitDays": "days",
+  "Field.Dynamic.UnitMonths": "months",
+  "Field.Dynamic.UnitYears": "years",
+  "Field.EditFormatting": "✎ Format",
+  "Field.OpenRichEditorHint": "Click to open the rich text formatting editor...",
+  "Field.EmptyPlaceholder": "(No content - click to format)"
+}
+

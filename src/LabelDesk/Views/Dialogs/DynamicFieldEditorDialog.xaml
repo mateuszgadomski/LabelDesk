@@ -1,0 +1,249 @@
+<Window x:Class="LabelDesk.Views.Dialogs.DynamicFieldEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:LabelDesk.Models"
+        Title="{Binding TitleText, RelativeSource={RelativeSource Self}}"
+        Width="580"
+        SizeToContent="Height"
+        MaxHeight="720"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        FontFamily="{StaticResource AppFont}"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource PrimaryText}">
+  <Window.Resources>
+    <Style x:Key="KindTabButtonStyle" TargetType="RadioButton">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="Margin" Value="0,0,6,6" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="6"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                TextElement.Foreground="{TemplateBinding Foreground}" />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ControlHoverBrush}" />
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource AccentBrush}" />
+                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <Border Padding="20">
+    <DockPanel LastChildFill="True">
+      <!-- Header -->
+      <TextBlock DockPanel.Dock="Top"
+                 Text="{Binding HeaderText, RelativeSource={RelativeSource AncestorType=Window}}"
+                 FontSize="16"
+                 FontWeight="SemiBold"
+                 Margin="0,0,0,14" />
+
+      <!-- Bottom actions -->
+      <StackPanel DockPanel.Dock="Bottom"
+                  Orientation="Horizontal"
+                  HorizontalAlignment="Right"
+                  Margin="0,18,0,0">
+        <Button Content="{Binding CancelButtonText, RelativeSource={RelativeSource AncestorType=Window}}"
+                Style="{StaticResource SecondaryButtonStyle}"
+                IsCancel="True"
+                Margin="0,0,8,0" />
+        <Button Content="{Binding SaveButtonText, RelativeSource={RelativeSource AncestorType=Window}}"
+                Click="OnSaveClick"
+                IsDefault="True" />
+      </StackPanel>
+
+      <!-- Center content -->
+      <StackPanel>
+        <!-- Kind selector tabs -->
+        <WrapPanel Margin="0,0,0,12">
+          <RadioButton Style="{StaticResource KindTabButtonStyle}"
+                       GroupName="DynamicKindGroup"
+                       Content="{Binding KindRandomTextLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                       IsChecked="{Binding IsRandomTextKind, RelativeSource={RelativeSource AncestorType=Window}}" />
+          <RadioButton Style="{StaticResource KindTabButtonStyle}"
+                       GroupName="DynamicKindGroup"
+                       Content="{Binding KindCurrentDateLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                       IsChecked="{Binding IsCurrentDateKind, RelativeSource={RelativeSource AncestorType=Window}}" />
+          <RadioButton Style="{StaticResource KindTabButtonStyle}"
+                       GroupName="DynamicKindGroup"
+                       Content="{Binding KindOffsetDateLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                       IsChecked="{Binding IsOffsetDateKind, RelativeSource={RelativeSource AncestorType=Window}}" />
+          <RadioButton Style="{StaticResource KindTabButtonStyle}"
+                       GroupName="DynamicKindGroup"
+                       Content="{Binding KindRandomDateRangeLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                       IsChecked="{Binding IsRandomDateRangeKind, RelativeSource={RelativeSource AncestorType=Window}}" />
+          <RadioButton Style="{StaticResource KindTabButtonStyle}"
+                       GroupName="DynamicKindGroup"
+                       Content="{Binding KindCustomPatternLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                       IsChecked="{Binding IsCustomPatternKind, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </WrapPanel>
+
+        <!-- Mode 1: Random Text Options -->
+        <StackPanel Visibility="{Binding IsRandomTextKind, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolVis}}">
+          <TextBlock Text="{Binding RandomTextHint, RelativeSource={RelativeSource AncestorType=Window}}"
+                     Foreground="{DynamicResource SecondaryText}"
+                     TextWrapping="Wrap"
+                     FontSize="12"
+                     Margin="0,0,0,6" />
+          <TextBox Text="{Binding RandomTextOptions, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Height="110"
+                   Margin="0,0,0,12" />
+        </StackPanel>
+
+        <!-- Mode 2: Current Date -->
+        <StackPanel Visibility="{Binding IsCurrentDateKind, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolVis}}">
+          <TextBlock Text="{Binding DateFormatLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                     FontSize="12"
+                     Margin="0,0,0,4" />
+          <ComboBox ItemsSource="{Binding SupportedDateFormats, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Text="{Binding DateFormat, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"
+                    IsEditable="True"
+                    Margin="0,0,0,12" />
+        </StackPanel>
+
+        <!-- Mode 3: Offset Date -->
+        <StackPanel Visibility="{Binding IsOffsetDateKind, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolVis}}">
+          <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+              <TextBlock Text="{Binding OffsetAmountLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="12"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding OffsetAmount, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="{Binding OffsetUnitLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="12"
+                         Margin="0,0,0,4" />
+              <ComboBox ItemsSource="{Binding OffsetUnits, RelativeSource={RelativeSource AncestorType=Window}}"
+                        SelectedItem="{Binding SelectedOffsetUnit, RelativeSource={RelativeSource AncestorType=Window}}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Text="{Binding DateFormatLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                     FontSize="12"
+                     Margin="0,0,0,4" />
+          <ComboBox ItemsSource="{Binding SupportedDateFormats, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Text="{Binding DateFormat, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"
+                    IsEditable="True"
+                    Margin="0,0,0,12" />
+        </StackPanel>
+
+        <!-- Mode 4: Random Date Range -->
+        <StackPanel Visibility="{Binding IsRandomDateRangeKind, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolVis}}">
+          <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,6,0">
+              <TextBlock Text="{Binding MinMonthOffsetLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="11"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding MinMonthOffset, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="0,0,6,0">
+              <TextBlock Text="{Binding MaxMonthOffsetLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="11"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding MaxMonthOffset, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="0,0,6,0">
+              <TextBlock Text="{Binding MinDayLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="11"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding MinDay, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Column="3">
+              <TextBlock Text="{Binding MaxDayLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="11"
+                         Margin="0,0,0,4" />
+              <TextBox Text="{Binding MaxDay, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Text="{Binding DateFormatLabel, RelativeSource={RelativeSource AncestorType=Window}}"
+                     FontSize="12"
+                     Margin="0,0,0,4" />
+          <ComboBox ItemsSource="{Binding SupportedDateFormats, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Text="{Binding DateFormat, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"
+                    IsEditable="True"
+                    Margin="0,0,0,12" />
+        </StackPanel>
+
+        <!-- Mode 5: Custom Pattern -->
+        <StackPanel Visibility="{Binding IsCustomPatternKind, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolVis}}">
+          <TextBlock Text="{Binding PatternHint, RelativeSource={RelativeSource AncestorType=Window}}"
+                     Foreground="{DynamicResource SecondaryText}"
+                     TextWrapping="Wrap"
+                     FontSize="12"
+                     Margin="0,0,0,6" />
+          <TextBox Text="{Binding Pattern, RelativeSource={RelativeSource AncestorType=Window}, UpdateSourceTrigger=PropertyChanged}"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto"
+                   Height="80"
+                   Margin="0,0,0,12" />
+        </StackPanel>
+
+        <!-- Live Preview Card -->
+        <Border Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12"
+                Margin="0,4,0,0">
+          <DockPanel LastChildFill="True">
+            <Button DockPanel.Dock="Right"
+                    Style="{StaticResource GhostButtonStyle}"
+                    Content="{Binding RerollButtonText, RelativeSource={RelativeSource AncestorType=Window}}"
+                    Visibility="{Binding CanReroll, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolVis}}"
+                    Click="OnRerollClick"
+                    Padding="10,4"
+                    VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="{Binding PreviewTitle, RelativeSource={RelativeSource AncestorType=Window}}"
+                         Foreground="{DynamicResource SecondaryText}"
+                         FontSize="11"
+                         Margin="0,0,0,2" />
+              <TextBlock Text="{Binding PreviewValue, RelativeSource={RelativeSource AncestorType=Window}}"
+                         FontSize="14"
+                         FontWeight="SemiBold"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+</Window>
+

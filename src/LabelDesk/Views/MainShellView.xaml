@@ -1,0 +1,151 @@
+<Window x:Class="LabelDesk.Views.MainShellView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LabelDesk.ViewModels"
+        xmlns:views="clr-namespace:LabelDesk.Views"
+        xmlns:conv="clr-namespace:LabelDesk.Converters"
+        Title="{Binding Title}"
+        Width="1180"
+        Height="760"
+        MinWidth="960"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource PrimaryText}">
+  <Window.Resources>
+    <conv:EqualityToBoolConverter x:Key="EqBool" />
+    <conv:BoolToVisibilityConverter x:Key="BoolVis" />
+    <conv:InverseBoolToVisibilityConverter x:Key="InverseBoolVis" />
+    <conv:NullOrEmptyToVisibilityConverter x:Key="NonEmptyVis" />
+    <DataTemplate DataType="{x:Type vm:ManageViewModel}">
+      <views:ProductListView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PrintViewModel}">
+      <views:PrintView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+      <views:HistoryView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:TypesViewModel}">
+      <views:TypesView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ImportViewModel}">
+      <views:ImportView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:LayoutEditorViewModel}">
+      <views:LayoutEditorView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HelpViewModel}">
+      <views:HelpView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid Background="{DynamicResource WindowBackground}">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="200" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" Padding="12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="4,8,4,20">
+          <TextBlock Text="LabelDesk" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+          <TextBlock Text="{Binding Tagline}" Foreground="{DynamicResource SecondaryText}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <StackPanel>
+          <Border Style="{StaticResource NavSectionBlockFirstStyle}">
+            <TextBlock Text="{Binding NavSectionPrint}"
+                       Style="{StaticResource NavSectionHeaderFirstStyle}"
+                       Foreground="{DynamicResource NavSectionHeaderBrush}" />
+          </Border>
+          <RadioButton Content="{Binding NavPrint}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=Print}"
+                       Command="{Binding NavigateCommand}" CommandParameter="Print" />
+          <RadioButton Content="{Binding NavHistory}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=History}"
+                       Command="{Binding NavigateCommand}" CommandParameter="History" />
+
+          <Border Style="{StaticResource NavSectionBlockStyle}">
+            <TextBlock Text="{Binding NavSectionManage}"
+                       Style="{StaticResource NavSectionHeaderStyle}"
+                       Foreground="{DynamicResource NavSectionHeaderBrush}" />
+          </Border>
+          <RadioButton Content="{Binding NavTypes}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=Types}"
+                       Command="{Binding NavigateCommand}" CommandParameter="Types" />
+          <RadioButton Content="{Binding NavManage}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=Manage}"
+                       Command="{Binding NavigateCommand}" CommandParameter="Manage" />
+
+          <Border Style="{StaticResource NavSectionBlockStyle}">
+            <TextBlock Text="{Binding NavSectionApp}"
+                       Style="{StaticResource NavSectionHeaderStyle}"
+                       Foreground="{DynamicResource NavSectionHeaderBrush}" />
+          </Border>
+          <RadioButton Content="{Binding NavSettings}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=Settings}"
+                       Command="{Binding NavigateCommand}" CommandParameter="Settings" />
+          <RadioButton Content="{Binding NavImport}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=Import}"
+                       Command="{Binding NavigateCommand}" CommandParameter="Import" />
+          <RadioButton Content="{Binding NavHelp}" Style="{StaticResource NavButtonStyle}"
+                       IsChecked="{Binding CurrentViewKey, Mode=OneWay, Converter={StaticResource EqBool}, ConverterParameter=Help}"
+                       Command="{Binding NavigateCommand}" CommandParameter="Help" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <DockPanel Grid.Column="1" Margin="{StaticResource PagePadding}" Background="{DynamicResource WindowBackground}">
+      <Border DockPanel.Dock="Bottom" Style="{StaticResource PageFooterBarStyle}">
+        <DockPanel LastChildFill="True">
+          <Button DockPanel.Dock="Left"
+                  Content="{Binding ChromeBackLabel}"
+                  Style="{StaticResource SecondaryButtonStyle}"
+                  Command="{Binding ChromeBackCommand}"
+                  Margin="0,0,12,0"
+                  MinWidth="88"
+                  Visibility="{Binding ShowChromeBack, Converter={StaticResource BoolVis}}" />
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button Content="{Binding ChromeTertiaryLabel}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding ChromeTertiaryCommand}"
+                    Margin="{StaticResource InlineActionGap}"
+                    Visibility="{Binding ShowChromeTertiary, Converter={StaticResource BoolVis}}" />
+            <Button Content="{Binding ChromeSecondaryLabel}"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Command="{Binding ChromeSecondaryCommand}"
+                    Margin="{StaticResource InlineActionGap}"
+                    Visibility="{Binding ShowChromeSecondary, Converter={StaticResource BoolVis}}" />
+            <TextBlock Text="{Binding ChromePrimaryHint}"
+                       Foreground="{DynamicResource AccentBrush}"
+                       FontWeight="SemiBold"
+                       TextWrapping="Wrap"
+                       MaxWidth="280"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0"
+                       Visibility="{Binding ChromePrimaryHint, Converter={StaticResource NonEmptyVis}}" />
+            <Button Content="{Binding ChromePrimaryLabel}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Command="{Binding ChromePrimaryCommand}"
+                    IsEnabled="{Binding ChromePrimaryEnabled}"
+                    Visibility="{Binding ShowChromePrimary, Converter={StaticResource BoolVis}}" />
+          </StackPanel>
+          <TextBlock Text="{Binding ChromeStatusMessage}" Style="{StaticResource ChromeStatusTextStyle}" />
+        </DockPanel>
+      </Border>
+
+      <StackPanel DockPanel.Dock="Top" Style="{StaticResource PageHeaderStyle}">
+        <TextBlock Text="{Binding ChromeTitle}" Style="{StaticResource PageTitleStyle}" />
+        <TextBlock Text="{Binding ChromeDescription}"
+                   Style="{StaticResource PageDescriptionStyle}"
+                   Visibility="{Binding ChromeDescription, Converter={StaticResource NonEmptyVis}}" />
+      </StackPanel>
+
+      <ContentControl Content="{Binding CurrentView}" />
+    </DockPanel>
+  </Grid>
+</Window>

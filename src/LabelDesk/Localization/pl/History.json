@@ -1,0 +1,11 @@
+{
+    "History.ColQty":  "Ilość",
+    "History.Cleared":  "Wyczyszczono historię ({0} plików).",
+    "History.ColProduct":  "Produkt",
+    "History.Empty":  "Brak historii drukowania.",
+    "History.ColError":  "Błąd",
+    "History.Title":  "Historia",
+    "History.ColStatus":  "Status",
+    "History.Cleanup":  "Wyczyść historię",
+    "History.ColWhen":  "Kiedy"
+}

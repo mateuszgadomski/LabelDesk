@@ -1,0 +1,22 @@
+{
+  "Manage.Add": "Add",
+  "Manage.Clone": "Clone",
+  "Manage.Search": "Search by Id, barcode, name...",
+  "Manage.Product": "Label",
+  "Manage.Cancel": "Cancel",
+  "Manage.Title": "Labels",
+  "Manage.FilterType": "Templates",
+  "Manage.Save": "Save",
+  "Manage.ColId": "Id",
+  "Manage.ColType": "Template",
+  "Manage.ColBarcode": "Barcode",
+  "Manage.SearchButton": "Search",
+  "Manage.ColName": "Name",
+  "Manage.AllTypes": "All templates",
+  "Manage.Delete": "Delete",
+  "Manage.Edit": "Edit",
+  "Manage.Print": "Print",
+  "Manage.ExportPdf": "Download PDF",
+  "Manage.ColActions": "Actions",
+  "Manage.PrintSuccess": "Printed label: {0}"
+}

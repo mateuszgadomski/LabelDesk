@@ -1,0 +1,223 @@
+<Window x:Class="LabelDesk.Views.ImportTutorialDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LabelDesk.Controls"
+        xmlns:conv="clr-namespace:LabelDesk.Converters"
+        Width="920"
+        Height="680"
+        MinWidth="800"
+        MinHeight="580"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource WindowBackground}"
+        Foreground="{DynamicResource PrimaryText}"
+        ResizeMode="CanResizeWithGrip">
+
+  <Window.Resources>
+    <conv:BoolToVisibilityConverter x:Key="BoolVis" />
+  </Window.Resources>
+
+  <Grid Margin="{StaticResource PagePadding}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Border Grid.Row="0"
+            Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource ControlRadius}"
+            Padding="16,14"
+            Margin="0,0,0,16">
+      <StackPanel>
+        <TextBlock Text="{Binding HeaderText}"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Foreground="{DynamicResource PrimaryText}" />
+        <TextBlock Text="{Binding SubtitleText}"
+                   FontSize="12"
+                   Foreground="{DynamicResource SecondaryText}"
+                   Margin="0,3,0,0" />
+      </StackPanel>
+    </Border>
+
+    <!-- Main Content: Left Scenario List + Right Interactive Detail -->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="280" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- Left Column: Scenarios List -->
+      <Border Grid.Column="0"
+              Background="{DynamicResource SurfaceBrush}"
+              BorderBrush="{DynamicResource BorderBrush}"
+              BorderThickness="1"
+              CornerRadius="{StaticResource ControlRadius}"
+              Padding="8"
+              Margin="0,0,12,0">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top"
+                     Text="{Binding PickScenarioText}"
+                     FontSize="11"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource SecondaryText}"
+                     Margin="8,6,8,8" />
+
+          <ListBox x:Name="ScenariosList"
+                   ItemsSource="{Binding Scenarios}"
+                   SelectedItem="{Binding SelectedScenario}"
+                   Background="Transparent"
+                   BorderThickness="0">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Border Padding="10,8" Margin="0,2" CornerRadius="{StaticResource ControlRadius}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource TipBulletMarkerStyle}" VerticalAlignment="Center" Margin="0,0,10,0">
+                      <TextBlock Text="{Binding Index}" Style="{StaticResource TipBulletMarkerTextStyle}" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource PrimaryText}" TextWrapping="Wrap" />
+                      <TextBlock Text="{Binding ShortTag}" FontSize="11" Foreground="{DynamicResource SecondaryText}" Margin="0,2,0,0" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- Right Column: Detail Card for Selected Scenario -->
+      <Border Grid.Column="1"
+              Background="{DynamicResource SurfaceBrush}"
+              BorderBrush="{DynamicResource BorderBrush}"
+              BorderThickness="1"
+              CornerRadius="{StaticResource ControlRadius}"
+              Padding="18"
+              DataContext="{Binding SelectedScenario}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+
+            <!-- Scenario Header -->
+            <StackPanel Margin="0,0,0,16">
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                <Border Style="{StaticResource TipBulletMarkerStyle}" VerticalAlignment="Center" Margin="0,0,8,0">
+                  <TextBlock Text="{Binding Index}" Style="{StaticResource TipBulletMarkerTextStyle}" />
+                </Border>
+                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{DynamicResource SecondaryText}" Margin="26,0,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- 1. What's in your file -->
+            <Border Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlRadius}"
+                    Padding="14"
+                    Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Text="{Binding DataContext.Section1Text, RelativeSource={RelativeSource AncestorType=Window}}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource PrimaryText}" Margin="0,0,0,4" />
+                <TextBlock Text="{Binding FileContextText}" FontSize="11" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,6" TextWrapping="Wrap" />
+
+                <Border Background="{DynamicResource WindowBackground}" CornerRadius="{StaticResource ControlRadius}" Padding="10" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
+                  <TextBlock Text="{Binding SampleFileInput}"
+                             FontFamily="Consolas, Courier New"
+                             FontSize="11"
+                             Foreground="{DynamicResource PrimaryText}"
+                             TextWrapping="Wrap" />
+                </Border>
+              </StackPanel>
+            </Border>
+
+            <!-- 2. Configuration to set in LabelDesk -->
+            <Border Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlRadius}"
+                    Padding="14"
+                    Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Text="{Binding DataContext.Section2Text, RelativeSource={RelativeSource AncestorType=Window}}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource PrimaryText}" Margin="0,0,0,8" />
+
+                <Grid Margin="0,2,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                  </Grid.RowDefinitions>
+
+                  <!-- Target field -->
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding DataContext.FieldLabelText, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="12" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ConfigTargetField}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" Margin="0,0,0,6" />
+
+                  <!-- Source column -->
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding DataContext.ColumnLabelText, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="12" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ConfigSourceColumn}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" Margin="0,0,0,6" />
+
+                  <!-- Rule -->
+                  <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding DataContext.RuleLabelText, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="12" Foreground="{DynamicResource SecondaryText}" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ConfigRuleName}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,0,6" />
+
+                  <!-- Param -->
+                  <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding DataContext.ParamLabelText, RelativeSource={RelativeSource AncestorType=Window}}" FontSize="12" Foreground="{DynamicResource SecondaryText}" />
+                  <Border Grid.Row="3" Grid.Column="1" Background="{DynamicResource AccentSubtleBrush}" CornerRadius="3" Padding="6,2" HorizontalAlignment="Left">
+                    <TextBlock Text="{Binding ConfigRuleParam}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" />
+                  </Border>
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <!-- 3. Result on the label -->
+            <Border Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlRadius}"
+                    Padding="14">
+              <StackPanel>
+                <TextBlock Text="{Binding DataContext.Section3Text, RelativeSource={RelativeSource AncestorType=Window}}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource PrimaryText}" Margin="0,0,0,8" />
+
+                <Border Background="{DynamicResource WindowBackground}" CornerRadius="{StaticResource ControlRadius}" Padding="10" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}">
+                  <TextBlock Text="{Binding ResultOutput}" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource PrimaryText}" TextWrapping="Wrap" />
+                </Border>
+
+                <TextBlock Text="{Binding ExplanationText}" FontSize="11" Foreground="{DynamicResource SecondaryText}" Margin="0,8,0,0" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <!-- Bottom Actions -->
+    <DockPanel Grid.Row="2" Margin="0,16,0,0" LastChildFill="False">
+      <TextBlock DockPanel.Dock="Left"
+                 Text="{Binding FooterTipText}"
+                 FontSize="12"
+                 Foreground="{DynamicResource SecondaryText}"
+                 VerticalAlignment="Center" />
+
+      <Button Content="{Binding CloseButtonText}"
+              Click="OnCloseClick"
+              Style="{StaticResource PrimaryButtonStyle}"
+              DockPanel.Dock="Right"
+              Height="32"
+              Padding="20,0"
+              FontSize="12"
+              FontWeight="SemiBold" />
+    </DockPanel>
+  </Grid>
+</Window>
