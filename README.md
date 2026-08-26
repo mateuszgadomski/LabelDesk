@@ -28,8 +28,6 @@ Unpack the folder and run `LabelDesk.exe` (keep the whole folder together). Buil
 
 Sidebar: **Printing** (Print, History) · **Manage** (Templates, Labels) · **App** (Settings, Import, Help). UI: English / Polish. Shared chrome: title at the top, status + actions on the bottom bar.
 
-Screenshots (**1600 × 900**) sit under each section below.
-
 Operator walkthrough with the same scope: [USER_GUIDE.en.md](Docs/USER_GUIDE.en.md) · [PL](Docs/USER_GUIDE.pl.md).
 
 ### Print
@@ -72,7 +70,7 @@ Main station for scanning and printing.
 - One JSON file per day; UI shows **local** time (files store UTC)
 - Columns: when, barcode, product, qty, status, error (localized)
 - **Clear history** removes all history files (confirm dialog)
-- Dropping files older than N days is under **Settings → Data**, not on this screen
+- Retention cleanup (delete history older than N days) lives in **Settings → Data**
 
 ![History](Docs/images/history.png)
 

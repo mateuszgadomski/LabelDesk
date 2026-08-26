@@ -10,11 +10,13 @@ public static class LayoutPercentParsing
         if (string.IsNullOrWhiteSpace(value))
             return false;
 
-        var trimmed = value.Trim();
-        return double.TryParse(trimmed, System.Globalization.NumberStyles.Float,
-                   System.Globalization.CultureInfo.CurrentCulture, out percent)
-               || double.TryParse(trimmed, System.Globalization.NumberStyles.Float,
-                   System.Globalization.CultureInfo.InvariantCulture, out percent);
+        // Normalize PL comma decimals so CI (en-US) and local PL both accept "0,5" / "1.5".
+        var normalized = value.Trim().Replace(',', '.');
+        return double.TryParse(
+            normalized,
+            System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture,
+            out percent);
     }
 
     public static string FormatLayoutPercent(double percent) =>
@@ -26,10 +28,11 @@ public static class LayoutPercentParsing
         if (string.IsNullOrWhiteSpace(value))
             return false;
 
-        return double.TryParse(value.Trim(), System.Globalization.NumberStyles.Float,
-                   System.Globalization.CultureInfo.CurrentCulture, out pt)
-               || double.TryParse(value.Trim(), System.Globalization.NumberStyles.Float,
-                   System.Globalization.CultureInfo.InvariantCulture, out pt);
+        return double.TryParse(
+                   value.Trim().Replace(',', '.'),
+                   System.Globalization.NumberStyles.Float,
+                   System.Globalization.CultureInfo.InvariantCulture,
+                   out pt);
     }
 
     public static string FormatFontSize(double pt) =>

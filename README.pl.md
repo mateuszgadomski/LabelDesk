@@ -28,8 +28,6 @@ Rozpakuj folder i uruchom `LabelDesk.exe` (cały folder razem). Budowa ze źród
 
 Menu: **Drukowanie** (Drukuj, Historia) · **Zarządzanie** (Szablony, Etykiety) · **Aplikacja** (Ustawienia, Import, Pomoc). UI: polski / angielski. Wspólny chrome: tytuł u góry, status + akcje na dolnym pasku.
 
-Screeny (**1600 × 900**) pod każdą sekcją poniżej.
-
 Przewodnik operatora w tym samym zakresie: [USER_GUIDE.pl.md](Docs/USER_GUIDE.pl.md) · [EN](Docs/USER_GUIDE.en.md).
 
 ### Drukuj
@@ -72,7 +70,7 @@ Główne stanowisko skanu i druku.
 - Jeden plik JSON na dzień; UI pokazuje czas **lokalny** (w pliku UTC)
 - Kolumny: kiedy, kod, produkt, ilość, status, błąd (zlokalizowany)
 - **Wyczyść historię** kasuje wszystkie pliki historii (dialog potwierdzenia)
-- Usuwanie starszych niż N dni jest w **Ustawienia → Dane**, nie na tym ekranie
+- Czyszczenie retencji (historia starsza niż N dni) jest w **Ustawienia → Dane**
 
 ![Historia](Docs/images/history.png)
 
