@@ -54,6 +54,7 @@ In navigation: **App** -> **Import** (or click **Import** in the Labels toolbar)
 1. **Select template and source file**:
    - Pick the destination template (e.g. Tea, Coffee) and a source data file (`.csv`, `.xlsx`, `.xlsm`, `.xls`).
    - The app automatically detects character encoding, column delimiters, and data row count.
+   - CSV encoding: UTF-8 (with or without BOM), UTF-16 with BOM, and Windows-1250 (Excel "CSV" on Polish Windows) are read correctly, so Polish letters stay intact.
 2. **Column mapping and smart extraction rules (Smart Text Extractor)**:
    - Match file columns to template fields (with automatic matching for common names like EAN, Name, Composition).
    - Configure text transformation rules:

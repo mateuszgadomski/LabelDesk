@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "1.0.2",
+      "releaseDate": "2026-12-16",
+      "title": "Polish letters survive CSV import",
+      "tagline": "CSV files saved by Excel on Polish Windows import with correct letters.",
+      "features": [
+        {
+          "title": "Windows-1250 CSV files",
+          "benefit": "Letters like ą, ł, ż no longer turn into broken symbols on labels after importing a CSV from Excel.",
+          "howToUse": "Open Import and pick your CSV as usual - the encoding is detected automatically."
+        },
+        {
+          "title": "Comma or dot in layout numbers",
+          "benefit": "Percent and font size fields in the layout editor accept 12,5 as well as 12.5, whatever your Windows region is.",
+          "howToUse": "In Templates - Layout, type the value with a comma or a dot."
+        }
+      ],
+      "operatorTips": [
+        "If labels imported earlier show broken letters, import the same CSV again after updating."
+      ]
+    },
+    {
       "version": "1.0.1",
       "releaseDate": "2026-08-26",
       "title": "Import screens follow UI language",

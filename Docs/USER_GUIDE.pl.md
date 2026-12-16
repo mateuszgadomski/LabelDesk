@@ -54,6 +54,7 @@ Trzyetapowy inteligentny kreator masowego importu produktów:
 1. **Wybór szablonu i pliku**:
    - Wskaż szablon docelowy (np. Herbata, Kawa) oraz plik z danymi (`.csv`, `.xlsx`, `.xlsm`, `.xls`).
    - Program automatycznie wykrywa kodowanie, separator kolumn oraz liczbę wierszy z danymi.
+   - Kodowanie CSV: UTF-8 (z BOM lub bez), UTF-16 z BOM oraz Windows-1250 (Excel "CSV" w polskim Windows) są czytane poprawnie, więc polskie litery zostają nienaruszone.
 2. **Mapowanie kolumn i inteligentne reguły ekstrakcji (Smart Text Extractor)**:
    - Dopasuj kolumny pliku do pól szablonu (automatyczne dopasowanie dla standardowych nazw takich jak EAN, Nazwa, Skład).
    - Zdefiniuj reguły transformacji tekstu:

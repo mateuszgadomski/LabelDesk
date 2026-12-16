@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 2026-12-16
+
+- Import: CSV files without a BOM saved as Windows-1250 (e.g. Excel on Polish Windows) now keep Polish letters (ą, ć, ę, ł, ń, ó, ś, ź, ż) instead of turning them into `�`
+- Import: CSV text is decoded as strict UTF-8 first and falls back to Windows-1250 only when the bytes are not valid UTF-8; UTF-16 BE with BOM is also recognized
+- Layout editor: percent and font size inputs accept both comma and dot decimals (`12,5` / `12.5`) regardless of Windows regional settings
+
 ## 1.0.1 - 2026-08-26
 
 - Import: wizard, mapping UI, preview grids, and rule examples follow the selected UI language (EN/PL)

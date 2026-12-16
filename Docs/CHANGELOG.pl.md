@@ -1,5 +1,11 @@
 # Dziennik zmian (Changelog)
 
+## 1.0.2 - 2026-12-16
+
+- Import: pliki CSV bez BOM zapisane w Windows-1250 (np. Excel w polskim Windows) zachowuja polskie litery (ą, ć, ę, ł, ń, ó, ś, ź, ż) zamiast zamieniac je na `�`
+- Import: tekst CSV jest najpierw dekodowany jako scisly UTF-8, a na Windows-1250 przechodzi tylko gdy bajty nie sa poprawnym UTF-8; rozpoznawany jest tez UTF-16 BE z BOM
+- Edytor ukladu: pola procentowe i rozmiar czcionki przyjmuja przecinek i kropke (`12,5` / `12.5`) niezaleznie od ustawien regionalnych Windows
+
 ## 1.0.1 - 2026-08-26
 
 - Import: kreator, mapowanie, podglad i przyklady regul podazaja za jezykiem UI (EN/PL)

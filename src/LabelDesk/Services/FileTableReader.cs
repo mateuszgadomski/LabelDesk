@@ -41,8 +41,8 @@ public sealed class FileTableReader : IFileTableReader
 
     private static async Task<Result<ParsedTableData>> ReadCsvAsync(string filePath, int maxPreviewRows, CancellationToken ct)
     {
-        var encoding = DetectEncoding(filePath);
-        var csvText = await File.ReadAllTextAsync(filePath, encoding, ct);
+        var bytes = await File.ReadAllBytesAsync(filePath, ct);
+        var csvText = DecodeText(bytes);
 
         if (string.IsNullOrWhiteSpace(csvText))
             return Result<ParsedTableData>.Fail("Plik CSV jest pusty.");
@@ -259,19 +259,24 @@ public sealed class FileTableReader : IFileTableReader
         return records.Count > 0 ? records[0] : [];
     }
 
-    private static Encoding DetectEncoding(string filePath)
+    internal static string DecodeText(byte[] bytes)
     {
-        using var stream = File.OpenRead(filePath);
-        var bom = new byte[4];
-        var read = stream.Read(bom, 0, 4);
+        if (bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF)
+            return Encoding.UTF8.GetString(bytes, 3, bytes.Length - 3);
+        if (bytes.Length >= 2 && bytes[0] == 0xFF && bytes[1] == 0xFE)
+            return Encoding.Unicode.GetString(bytes, 2, bytes.Length - 2);
+        if (bytes.Length >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF)
+            return Encoding.BigEndianUnicode.GetString(bytes, 2, bytes.Length - 2);
 
-        if (read >= 3 && bom[0] == 0xEF && bom[1] == 0xBB && bom[2] == 0xBF)
-            return Encoding.UTF8;
-        if (read >= 2 && bom[0] == 0xFF && bom[1] == 0xFE)
-            return Encoding.Unicode;
-
-        // Default to UTF-8 without BOM, but fallback to Windows-1250 if invalid UTF-8 bytes encountered
-        return new UTF8Encoding(false, false);
+        // No BOM: strict UTF-8 first; Excel on Polish Windows saves CSV as Windows-1250
+        try
+        {
+            return new UTF8Encoding(false, true).GetString(bytes);
+        }
+        catch (DecoderFallbackException)
+        {
+            return Encoding.GetEncoding(1250).GetString(bytes);
+        }
     }
 }
 

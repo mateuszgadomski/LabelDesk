@@ -6,7 +6,7 @@
 dotnet test
 ```
 
-Covered: barcode validation, ZPL render/scale, graphic ZPL (`^GFA`) encoding, auto-height text measure, layout gap decimal parsing (`LayoutPercentParsing`), layout content vertical alignment JSON round-trip (incl. SpaceEvenly), product repository CRUD, Result, history cleanup, HelpContent JSON load (guide topics / What's New for EN and PL).
+Covered: barcode validation, ZPL render/scale, graphic ZPL (`^GFA`) encoding, auto-height text measure, layout gap decimal parsing (`LayoutPercentParsing`), CSV import encoding detection (UTF-8 / UTF-16 BOM / Windows-1250 fallback), layout content vertical alignment JSON round-trip (incl. SpaceEvenly), product repository CRUD, Result, history cleanup, HelpContent JSON load (guide topics / What's New for EN and PL).
 
 ## Manual
 

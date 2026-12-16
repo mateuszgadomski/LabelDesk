@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "1.0.2",
+      "releaseDate": "2026-12-16",
+      "title": "Polskie litery w imporcie CSV",
+      "tagline": "Pliki CSV zapisane przez Excel w polskim Windows importuja sie z poprawnymi literami.",
+      "features": [
+        {
+          "title": "Pliki CSV w Windows-1250",
+          "benefit": "Litery takie jak ą, ł, ż nie zamieniaja sie juz w zepsute znaki na etykietach po imporcie CSV z Excela.",
+          "howToUse": "Otworz Import i wybierz plik CSV jak zwykle - kodowanie wykrywane jest automatycznie."
+        },
+        {
+          "title": "Przecinek lub kropka w liczbach ukladu",
+          "benefit": "Pola procentowe i rozmiar czcionki w edytorze ukladu przyjmuja 12,5 oraz 12.5, niezaleznie od regionu Windows.",
+          "howToUse": "W Szablony - Uklad wpisz wartosc z przecinkiem lub kropka."
+        }
+      ],
+      "operatorTips": [
+        "Jesli wczesniej zaimportowane etykiety maja zepsute litery, zaimportuj ten sam plik CSV ponownie po aktualizacji."
+      ]
+    },
+    {
       "version": "1.0.1",
       "releaseDate": "2026-08-26",
       "title": "Import podaza za jezykiem UI",
